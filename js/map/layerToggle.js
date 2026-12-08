@@ -53,20 +53,34 @@ export function createLayerRegistry(map) {
   function renderHotspots(hotspots, onSelectTarget) {
     groups.hotspot.clearLayers();
     hotspots.forEach((pt) => {
-      const isHigh = pt.frp > 50;
+      const isReport = Boolean(pt.isVerifiedReport);
+      const isHigh = isReport || pt.frp > 50;
       const marker = L.marker([pt.lat, pt.lng], {
-        icon: createEmojiPin("🔥", isHigh ? "#b91c1c" : "#ea580c", isHigh ? 32 : 28),
+        icon: createEmojiPin("🔥", isReport ? "#dc2626" : isHigh ? "#b91c1c" : "#ea580c", isHigh ? 32 : 28),
       });
-      marker.bindPopup(`
-        <b>🔥 Titik Panas Satelit (${pt.id})</b><br>
-        Koordinat: ${pt.lat}, ${pt.lng}<br>
-        Intensitas FRP: <b>${pt.frp} MW</b><br>
-        Waktu: ${pt.date} (${pt.time} UTC)
-      `);
+
+      if (isReport) {
+        marker.bindPopup(`
+          <b>🔥 Titik Kebakaran Terverifikasi (${pt.id})</b><br>
+          Sumber Laporan: <b>${pt.sourceRole}</b> (${pt.reporterName})<br>
+          Koordinat: ${pt.lat.toFixed(5)}, ${pt.lng.toFixed(5)}<br>
+          Status: <b style="color:#dc2626;">Aktif / Terverifikasi Petugas</b>
+        `);
+      } else {
+        marker.bindPopup(`
+          <b>🔥 Titik Panas Satelit (${pt.id})</b><br>
+          Koordinat: ${pt.lat}, ${pt.lng}<br>
+          Intensitas FRP: <b>${pt.frp} MW</b><br>
+          Waktu: ${pt.date} (${pt.time} UTC)
+        `);
+      }
+
       marker.on("click", () => {
         if (onSelectTarget) {
           onSelectTarget({
-            name: `Titik Api ${pt.id} (${pt.frp} MW)`,
+            name: isReport
+              ? `Titik Kebakaran ${pt.id} (${pt.reporterName})`
+              : `Titik Api ${pt.id} (${pt.frp} MW)`,
             lat: pt.lat,
             lng: pt.lng,
           });
@@ -126,7 +140,7 @@ export function createLayerRegistry(map) {
   function renderNewReports(reports, onSelectReport) {
     groups.laporan_baru.clearLayers();
     reports
-      .filter((r) => r.status === "BARU")
+      .filter((r) => r.status === "BARU" || r.status === "TERVERIFIKASI")
       .forEach((rpt) => {
         const pulseIcon = L.divIcon({
           className: "",
@@ -135,12 +149,17 @@ export function createLayerRegistry(map) {
           iconAnchor: [9, 9],
         });
 
+        const statusLabel =
+          rpt.status === "BARU"
+            ? "Menunggu Verifikasi Petugas"
+            : "Terverifikasi (Aktif di Peta Publik)";
+
         const marker = L.marker([rpt.lat, rpt.lng], { icon: pulseIcon });
         marker.bindPopup(`
-          <b style="color:#dc2626;">LAPORAN BARU (${rpt.id})</b><br>
+          <b style="color:#dc2626;">LAPORAN AKTIF (${rpt.id})</b><br>
           Pelapor: ${rpt.reporterName} (${rpt.sourceRole})<br>
           Koordinat: ${rpt.lat.toFixed(5)}, ${rpt.lng.toFixed(5)}<br>
-          Status: <b>Belum Teratasi</b>
+          Status: <b>${statusLabel}</b>
         `);
         marker.on("click", () => {
           if (onSelectReport) onSelectReport(rpt);

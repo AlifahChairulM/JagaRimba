@@ -8,7 +8,8 @@ import {
 } from "../services/hotspotService.js";
 import { fetchEmergencyInfrastructure } from "../services/overpassService.js";
 import { computeRoute } from "../services/routingService.js";
-import { saveEncryptedReport } from "../services/cryptoStorage.js";
+import { saveEncryptedReport, getVerifiedActiveReports, } from "../services/cryptoStorage.js";
+import { initLiveCameraCapture } from "../services/cameraCaptureService.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
   const { map, setBasemap } = initBaseMap("map");
@@ -23,10 +24,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   const gpsLngEl = document.getElementById("gps-lng");
   const gpsAccEl = document.getElementById("gps-accuracy");
   const gpsStatusEl = document.getElementById("gps-status");
-  const gpsLiveDotEl = document.getElementById("gps-live-dot");
-  let isSimulationMode = false;
 
-  const gpsController = startRealtimeGps(map, {
+  startRealtimeGps(map, {
     label: "Posisi Anda (Masyarakat)",
     color: "#4b5320",
     onUpdate: (coords, errMsg) => {
@@ -39,9 +38,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       currentUserGps = coords;
       gpsLatEl.textContent = coords.lat.toFixed(6);
       gpsLngEl.textContent = coords.lng.toFixed(6);
-      gpsAccEl.textContent = isSimulationMode
-        ? "Mode Simulasi"
-        : `±${Math.round(coords.accuracy)} meter`;
+      gpsAccEl.textContent = `±${Math.round(coords.accuracy)} meter`;
       gpsStatusEl.textContent = errMsg
         ? errMsg
         : "Sinyal GPS Real-Time Aktif";
@@ -66,63 +63,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   });
 
-  const btnToggleSim = document.getElementById("btn-toggle-sim");
-  const simBanner = document.getElementById("sim-banner");
-
-  btnToggleSim?.addEventListener("click", () => {
-    isSimulationMode = !isSimulationMode;
-    btnToggleSim.textContent = isSimulationMode
-      ? "Simulasi Peta: ON"
-      : "Simulasi Peta: OFF";
-    btnToggleSim.classList.toggle("btn-sim-active", isSimulationMode);
-    simBanner?.classList.toggle("hidden", !isSimulationMode);
-
-    if (gpsLiveDotEl) {
-      gpsLiveDotEl.style.background = isSimulationMode ? "#d97706" : "#16a34a";
-    }
-
-    if (isSimulationMode) {
-      const center = map.getCenter();
-      gpsController.setUserLocation(
-        center.lat,
-        center.lng,
-        10,
-        false,
-        "Lokasi Simulasi Aktif (Klik peta untuk pindah posisi)",
-      );
-      if (safetyRadiusCircle) evaluateSafetyRadius();
-    } else if ("geolocation" in navigator) {
-      navigator.geolocation.getCurrentPosition((pos) => {
-        gpsController.setUserLocation(
-          pos.coords.latitude,
-          pos.coords.longitude,
-          pos.coords.accuracy,
-          false,
-          "Kembali ke GPS Perangkat Asli",
-        );
-        if (safetyRadiusCircle) evaluateSafetyRadius();
-      });
-    }
-  });
-
-  document
-    .getElementById("btn-sim-near-fire")
-    ?.addEventListener("click", () => {
-      if (!hotspots || hotspots.length === 0) return;
-      const sample = hotspots[0];
-      const simLat = sample.lat + 0.005; // ~550 m dari titik api (memicu status Waspada/Bahaya)
-      const simLng = sample.lng + 0.005;
-      gpsController.setUserLocation(
-        simLat,
-        simLng,
-        10,
-        false,
-        "Simulasi Skenario Dekat Titik Api",
-      );
-      map.flyTo([simLat, simLng], 13);
-      evaluateSafetyRadius();
-    });
-
   // 2. Switcher Basemap (Jalan & Satelit)
   document.querySelectorAll(".basemap-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -135,7 +75,23 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   // 3. Muat Dataset Hotspot NASA & Rekap SiPongi
-  const { hotspots, sipongi } = await loadAllDatasets();
+  const { hotspots: nasaHotspots, sipongi } = await loadAllDatasets();
+
+  function getMergedHotspots() {
+    const verifiedPoints = getVerifiedActiveReports().map((r) => ({
+      id: r.id,
+      lat: r.lat,
+      lng: r.lng,
+      frp: 60,
+      isVerifiedReport: true,
+      reporterName: r.reporterName,
+      sourceRole: r.sourceRole,
+    }));
+    return [...verifiedPoints, ...nasaHotspots];
+  }
+
+  let hotspots = getMergedHotspots();
+
   const handleSelectTarget = (target) => {
     selectedRouteTarget = target;
     document.getElementById("route-target-label").textContent =
@@ -143,6 +99,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     pullInfraAt(target.lat, target.lng, false);
   };
   registry.renderHotspots(hotspots, handleSelectTarget);
+
+  // Perbarui otomatis peta masyarakat jika petugas memverifikasi / menyelesaikan laporan
+  window.addEventListener("storage", (e) => {
+    if (e.key === APP_CONFIG.STORAGE_REPORTS_KEY) {
+      hotspots = getMergedHotspots();
+      registry.renderHotspots(hotspots, handleSelectTarget);
+    }
+  });
 
   // Peta referensi koordinat & level zoom khusus untuk provinsi berwilayah kecil (seperti DIY)
   const PROVINCE_CENTERS = {
@@ -642,20 +606,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   map.on("click", (e) => {
     const { lat, lng } = e.latlng;
 
-    if (isSimulationMode) {
-      gpsController.setUserLocation(
-        lat,
-        lng,
-        10,
-        false,
-        "Lokasi Simulasi Peta (Klik peta / geser pin)",
-      );
-      if (safetyRadiusCircle) {
-        evaluateSafetyRadius();
-      }
-      return;
-    }
-
     latInput.value = lat.toFixed(6);
     lngInput.value = lng.toFixed(6);
 
@@ -679,6 +629,30 @@ document.addEventListener("DOMContentLoaded", async () => {
   const phoneInput = document.getElementById("rpt-phone");
   const nameErrorEl = document.getElementById("err-rpt-name");
   const phoneErrorEl = document.getElementById("err-rpt-phone");
+
+  const liveCamera = initLiveCameraCapture({
+    getGpsCoords: () => currentUserGps,
+    onCaptureComplete: (_file, meta) => {
+      if (meta?.coords && (!latInput.value || !lngInput.value)) {
+        const { lat, lng } = meta.coords;
+        latInput.value = lat.toFixed(6);
+        lngInput.value = lng.toFixed(6);
+        if (!reportPinMarker) {
+          reportPinMarker = L.marker([lat, lng], { draggable: true })
+            .addTo(map)
+            .bindPopup("Titik Lokasi Laporan Kebakaran")
+            .openPopup();
+          reportPinMarker.on("dragend", () => {
+            const pos = reportPinMarker.getLatLng();
+            latInput.value = pos.lat.toFixed(6);
+            lngInput.value = pos.lng.toFixed(6);
+          });
+        } else {
+          reportPinMarker.setLatLng([lat, lng]).openPopup();
+        }
+      }
+    },
+  });
 
   function validateReporterName() {
     const val = nameInput.value.trim();
@@ -746,13 +720,17 @@ document.addEventListener("DOMContentLoaded", async () => {
       const lng = lngInput.value;
       const suspectedCause = document.getElementById("rpt-cause").value.trim();
       const notes = document.getElementById("rpt-notes").value.trim();
-      const mediaFile = document.getElementById("rpt-media").files[0] || null;
 
+      if (!liveCamera || !liveCamera.validateRequired()) {
+        return;
+      }
+      
       if (!lat || !lng) {
         alert("Silakan klik lokasi kebakaran pada peta terlebih dahulu.");
         return;
       }
 
+      const mediaFile = liveCamera.getCapturedFile();
       const submitBtn = document.getElementById("btn-submit-report");
       submitBtn.disabled = true;
       submitBtn.textContent = "Mengirim Laporan...";
@@ -772,6 +750,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           `Laporan ${saved.id} berhasil dikirim dan diterima oleh Posko Petugas!`,
         );
         e.target.reset();
+        liveCamera.reset();
         clearReportCoordinates();
       } catch (err) {
         alert(

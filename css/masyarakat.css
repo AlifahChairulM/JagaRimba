@@ -307,31 +307,6 @@ body {
   color: var(--primary-dark);
 }
 
-/* Banner & Tombol Simulasi Peta */
-.btn-sim-active {
-  background: #d97706 !important;
-  border-color: #b45309 !important;
-  color: #ffffff !important;
-}
-
-.sim-banner {
-  background: #fffbeb;
-  border: 1px solid #fcd34d;
-  color: #92400e;
-  border-radius: 8px;
-  padding: 8px 12px;
-  font-size: 0.82rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.sim-banner.hidden {
-  display: none;
-}
-
 /* Penyempurnaan Accordion agar Tidak Mulur saat Ditutup */
 .grid-two {
   align-items: start;
@@ -416,4 +391,135 @@ body {
 .form-control.input-error {
   border-color: #dc2626;
   background-color: #fef2f2;
+}
+
+/* Komponen Kamera Langsung & Watermark Geotag */
+.live-camera-box {
+  border: 1px solid var(--border);
+  background: var(--bg-page);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.live-camera-box.camera-box-error {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.camera-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  background: var(--primary-soft);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.cam-mode-btn {
+  padding: 7px 10px;
+  font-size: 0.79rem;
+  font-weight: 600;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.cam-mode-btn:hover {
+  color: var(--primary-dark);
+}
+
+.cam-mode-btn.active {
+  background: #ffffff;
+  border-color: var(--border);
+  color: var(--primary-dark);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.camera-stream-wrap {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #090d16;
+  border: 1px solid #1e293b;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.camera-live-canvas {
+  width: 100%;
+  max-height: 310px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  background: #090d16;
+}
+
+.camera-rec-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(220, 38, 38, 0.94);
+  color: #ffffff;
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.camera-sub-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.73rem;
+  color: #cbd5e1;
+  background: #0f172a;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 7px 11px;
+}
+
+.captured-preview-wrap {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.captured-media-preview {
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #090d16;
+  display: block;
+}
+
+.captured-meta-caption {
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 0.72rem;
+  color: var(--primary-dark);
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 7px 9px;
+  margin-top: 8px;
+  line-height: 1.45;
+}
+
+.camera-controls-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hidden {
+  display: none !important;
 }

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,69 +8,95 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/petugas.css" />
+  <link rel="stylesheet" href="css/petugas.css?v=3" />
 </head>
+
 <body>
   <!-- Modal Gerbang Login Petugas -->
   <div id="login-overlay" class="login-overlay">
     <div class="login-box">
-      <h2 style="color:var(--primary-dark);margin-bottom:4px;">Autentikasi Petugas</h2>
-      <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:16px;">
-        Masuk untuk mengakses peta taktis, sumber air 25 km, dan dekripsi bukti laporan warga.
+      <div class="login-badge">COMMAND CENTER • AKSES TERBATAS</div>
+      <h2>Autentikasi Petugas</h2>
+      <p class="login-desc">
+        Masuk untuk mengakses peta taktis, sumber air radius 25 km, dan dekripsi bukti laporan lapangan.
       </p>
       <form id="form-login-petugas">
         <div class="form-group">
           <label for="login-username">Nama Pengguna Petugas</label>
-          <input type="text" id="login-username" class="form-control" required placeholder="petugas1" />
+          <input type="text" id="login-username" class="form-control" required placeholder="petugas" />
         </div>
         <div class="form-group">
-          <label for="login-password">Password</label>
-          <input type="password" id="login-password" class="form-control" required placeholder="123" />
+          <label for="login-password">Kata Sandi</label>
+          <input type="password" id="login-password" class="form-control" required placeholder="Masukkan kata sandi" />
         </div>
-        <div id="login-error" style="color:#dc2626;font-size:0.82rem;margin-bottom:10px;"></div>
+        <div id="login-error" class="login-error"></div>
         <button type="submit" class="btn btn-primary" style="width:100%;">Masuk Command Center</button>
       </form>
     </div>
   </div>
 
   <header class="app-header">
-    <div>
-      <h1>JAGARIMBA • Command Center Petugas</h1>
-      <div class="subtitle">Geospatial Intelligence (GEOINT) & Respons Cepat Pemadaman Karhutla</div>
+    <div class="brand-wrap">
+      <div class="brand-badge" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 2 7 12 12 22 7 12 2" />
+          <polyline points="2 17 12 22 22 17" />
+          <polyline points="2 12 12 17 22 12" />
+        </svg>
+      </div>
+      <div>
+        <h1>JAGARIMBA • Command Center Petugas</h1>
+        <div class="subtitle">Geospatial Intelligence (GEOINT) &amp; Respons Cepat Pemadaman Karhutla</div>
+      </div>
     </div>
-    <div style="display:flex;align-items:center;gap:10px;">
-      <span id="officer-name-badge" style="font-size:0.84rem;font-weight:600;"></span>
-      <button type="button" id="btn-logout" class="btn" style="background:rgba(255,255,255,0.2);color:#fff;padding:6px 12px;">
-        Keluar
+    <div class="header-actions">
+      <span id="officer-name-badge" class="officer-pill"></span>
+      <button type="button" id="btn-logout" class="btn btn-logout">
+        <span>Keluar</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <polyline points="16 17 21 12 16 7" />
+          <line x1="21" y1="12" x2="9" y2="12" />
+        </svg>
       </button>
     </div>
   </header>
 
   <main class="container">
-    <!-- Kontrol Layer Petugas (Termasuk Layer Khusus Laporan Baru Belum Teratasi) -->
+    <!-- Kontrol Layer Operasional Petugas -->
     <section class="control-panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <div class="control-header">
         <strong style="font-size:0.9rem;color:var(--primary-dark);">Layer Operasional Petugas:</strong>
-        <button type="button" id="btn-refresh-infra" class="btn btn-outline" style="padding:5px 10px;font-size:0.8rem;">
-          Tarik Sumber Air & Posko (25 km)
+        <button type="button" id="btn-refresh-infra" class="btn btn-outline" style="padding:5px 11px;font-size:0.8rem;">
+          ↻ Tarik Ulang Sumber Air &amp; Posko (25 km)
         </button>
       </div>
       <div class="toggle-group">
-        <label class="toggle-chip active">
+        <label class="toggle-chip chip-urgent active">
           <input type="checkbox" class="layer-toggle" data-layer="laporan_baru" checked />
-          Laporan Baru Belum Teratasi (<span id="unresolved-count">0</span>)
+          🚨 Laporan Belum Teratasi (<span id="unresolved-count">0</span>)
         </label>
-        <label class="toggle-chip"><input type="checkbox" class="layer-toggle" data-layer="hotspot" /> Titik Api (NASA)</label>
-        <label class="toggle-chip"><input type="checkbox" class="layer-toggle" data-layer="sungai" /> Sungai</label>
-        <label class="toggle-chip"><input type="checkbox" class="layer-toggle" data-layer="danau" /> Danau</label>
-        <label class="toggle-chip"><input type="checkbox" class="layer-toggle" data-layer="kanal" /> Kanal</label>
-        <label class="toggle-chip"><input type="checkbox" class="layer-toggle" data-layer="embung" /> Embung</label>
-        <label class="toggle-chip"><input type="checkbox" class="layer-toggle" data-layer="sumur_bor" /> Sumur Bor</label>
-        <label class="toggle-chip"><input type="checkbox" class="layer-toggle" data-layer="pos_damkar" /> Pos Pemadam</label>
+        <label class="toggle-chip"><input type="checkbox" class="layer-toggle" data-layer="hotspot" /> 🔥 Titik Api
+          (NASA)</label>
+        <label class="toggle-chip"><input type="checkbox" class="layer-toggle" data-layer="sungai" /> 🌊 Sungai</label>
+        <label class="toggle-chip"><input type="checkbox" class="layer-toggle" data-layer="danau" /> 🏞️ Danau</label>
+        <label class="toggle-chip"><input type="checkbox" class="layer-toggle" data-layer="kanal" /> 🛶 Kanal</label>
+        <label class="toggle-chip"><input type="checkbox" class="layer-toggle" data-layer="embung" /> 💧 Embung</label>
+        <label class="toggle-chip"><input type="checkbox" class="layer-toggle" data-layer="sumur_bor" /> ⛲ Sumur
+          Bor</label>
+        <label class="toggle-chip"><input type="checkbox" class="layer-toggle" data-layer="pos_damkar" /> 🚒 Pos
+          Pemadam</label>
       </div>
       <div id="infra-status" style="font-size:0.78rem;color:var(--text-muted);">
-        Centang kategori di atas untuk memunculkan sumber air & pos pemadam (radius 25 km).
+        Centang kategori di atas untuk memunculkan sumber air &amp; pos pemadam (radius 25 km).
       </div>
     </section>
 
@@ -82,40 +109,127 @@
       <div id="map"></div>
     </section>
 
-    <!-- Koordinat GPS Real-Time Petugas di Bagian Bawah Peta -->
+    <!-- Telemetri GPS Unit & Navigasi Rute Respons Cepat -->
     <section class="gps-bar">
-      <div>
-        <div style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">TELEMETRI GPS UNIT PETUGAS (REAL-TIME)</div>
-        <div id="officer-gps-coords" class="gps-coords">Mendeteksi posisi unit...</div>
-        <div id="officer-gps-status" style="font-size:0.78rem;color:var(--text-muted);">Menunggu sinyal GPS</div>
+      <div class="gps-header-row">
+        <div class="gps-title">
+          <span id="gps-live-dot" class="live-dot"></span>
+          <span>TELEMETRI GPS UNIT PETUGAS (REAL-TIME)</span>
+        </div>
+        <div class="gps-actions">
+          <button type="button" id="btn-center-gps" class="btn btn-outline" style="padding:6px 12px;font-size:0.82rem;">
+            Pusatkan ke Unit
+          </button>
+        </div>
       </div>
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <span id="route-target-label" style="font-size:0.82rem;color:var(--text-muted);">Klik marker target di peta untuk rute</span>
-        <button type="button" id="btn-calc-route" class="btn btn-primary">Rute Respons Cepat</button>
+
+      <div class="telemetry-grid">
+        <div class="telemetry-box">
+          <span class="telemetry-label">KOORDINAT UNIT</span>
+          <span id="officer-gps-coords" class="gps-coords">Mendeteksi posisi unit...</span>
+          <span id="officer-gps-status" class="telemetry-sub">Menunggu sinyal GPS</span>
+        </div>
+        <div class="telemetry-box">
+          <span class="telemetry-label">TARGET OPERASI TERPILIH</span>
+          <span id="route-target-label" class="target-value">Klik marker titik api / laporan / sumber air di peta</span>
+          <div class="route-btn-group">
+            <button type="button" id="btn-calc-route" class="btn btn-primary"
+              style="padding:6px 12px;font-size:0.82rem;">
+              Rute Respons Cepat
+            </button>
+            <button type="button" id="btn-nearest-water" class="btn btn-outline"
+              style="padding:6px 12px;font-size:0.82rem;">
+              Rute Sumber Air Terdekat
+            </button>
+          </div>
+        </div>
       </div>
+
+      <div id="route-result" class="route-result-box"></div>
     </section>
-    <div id="route-result" style="font-size:0.88rem;color:var(--primary-dark);margin-bottom:10px;"></div>
 
-    <!-- Panel Bawah: Daftar Laporan Masuk (Dekripsi) + Form Input Laporan Petugas -->
+    <!-- Panel Bawah: Daftar Laporan Masuk (Terdekripsi) + Form Input Laporan Petugas -->
     <section class="grid-two">
+      <!-- Kolom Kiri: Daftar Laporan & Inspeksi Dataset Terenkripsi -->
       <div class="card">
-        <h2>Laporan Masuk & Verifikasi Bukti (Terdekripsi)</h2>
-        <div id="incoming-reports-list" style="max-height:520px;overflow-y:auto;"></div>
+        <div class="panel-card-header">
+          <div class="panel-title-group">
+            <span class="panel-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+            </span>
+            <div>
+              <h2>Laporan Masuk &amp; Verifikasi Bukti</h2>
+              <span class="panel-subtitle">Dekripsi otomatis AES-256 &amp; bukti steganografi</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="report-toolbar">
+          <select id="filter-report-status" class="form-control toolbar-select">
+            <option value="ALL">Semua Status</option>
+            <option value="BARU">Menunggu Verifikasi</option>
+            <option value="TERVERIFIKASI">Terverifikasi (Aktif)</option>
+            <option value="TERATASI">Teratasi</option>
+          </select>
+          <div class="toolbar-actions">
+            <button type="button" id="btn-bind-dataset" class="btn btn-outline toolbar-btn">
+              🔗 Tautkan File JSON
+            </button>
+            <button type="button" id="btn-export-dataset" class="btn btn-outline toolbar-btn">
+              ⬇ Unduh JSON
+            </button>
+          </div>
+        </div>
+
+        <div id="incoming-reports-list" class="reports-scroll"></div>
+
+        <details class="dataset-details">
+          <summary>
+            🔐 Lihat Isi Mentah Dataset Terenkripsi (<code>data/riwayat_laporan_encrypted.json</code>)
+          </summary>
+          <pre id="raw-encrypted-preview" class="raw-json-box"></pre>
+        </details>
       </div>
 
+      <!-- Kolom Kanan: Form Input Laporan Petugas Lapangan -->
       <div class="card">
-        <h2>Catat Laporan Kejadian Baru (Lapangan)</h2>
+        <div class="panel-card-header">
+          <div class="panel-title-group">
+            <span class="panel-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="16"></line>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+              </svg>
+            </span>
+            <div>
+              <h2>Catat Laporan Kejadian Baru (Lapangan)</h2>
+              <span class="panel-subtitle">Input temuan patroli langsung tayang ke peta publik</span>
+            </div>
+          </div>
+        </div>
+
         <form id="form-laporan-petugas">
           <div class="form-group">
             <label for="rpt-name">Nama Petugas / Pelapor *</label>
             <input type="text" id="rpt-name" class="form-control" required placeholder="Nama petugas lapangan" />
           </div>
           <div class="form-group">
-            <label for="rpt-phone">Nomor Kontak / Radio *</label>
-            <input type="tel" id="rpt-phone" class="form-control" required placeholder="Nomor HP aktif" />
+            <label for="rpt-phone">Nomor Kontak / Frekuensi Radio *</label>
+            <input type="tel" id="rpt-phone" class="form-control" required placeholder="Nomor HP aktif / Channel HT" />
           </div>
           <div class="form-group">
-            <label>Koordinat Titik Api (Klik Peta) *</label>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <label style="margin-bottom:0;">Koordinat Titik Api (Klik Peta) *</label>
+              <button type="button" id="btn-clear-report-coords" class="btn-link-danger">Hapus Koordinat</button>
+            </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
               <input type="text" id="rpt-lat" class="form-control" readonly required placeholder="Latitude" />
               <input type="text" id="rpt-lng" class="form-control" readonly required placeholder="Longitude" />
@@ -127,13 +241,59 @@
           </div>
           <div class="form-group">
             <label for="rpt-notes">Catatan Taktis (Opsional)</label>
-            <textarea id="rpt-notes" class="form-control" rows="2" placeholder="Kebutuhan armada atau sumber air terdekat..."></textarea>
+            <textarea id="rpt-notes" class="form-control" rows="2"
+              placeholder="Kebutuhan armada, arah angin, atau akses jalan..."></textarea>
           </div>
           <div class="form-group">
-            <label for="rpt-media">Dokumentasi Lapangan (Opsional)</label>
-            <input type="file" id="rpt-media" class="form-control" accept="image/*,video/*" />
+            <label>Dokumentasi Kamera Langsung (Foto / Video) *</label>
+            <div id="live-camera-box" class="live-camera-box">
+              <div class="camera-mode-tabs">
+                <button type="button" class="cam-mode-btn active" data-cam-mode="photo">
+                  📷 Foto Langsung
+                </button>
+                <button type="button" class="cam-mode-btn" data-cam-mode="video">
+                  🎥 Video Langsung (Maks. 10 dtk)
+                </button>
+              </div>
+
+              <div id="camera-stream-wrap" class="camera-stream-wrap hidden">
+                <video id="camera-video-preview" playsinline muted style="display:none;"></video>
+                <canvas id="camera-live-canvas" class="camera-live-canvas"></canvas>
+                <span id="camera-rec-badge" class="camera-rec-badge hidden">● REC 00:00 / 00:10</span>
+                <div id="camera-status-text" class="camera-sub-note"></div>
+              </div>
+
+              <div id="captured-preview-wrap" class="captured-preview-wrap hidden">
+                <img id="captured-photo-preview" alt="Hasil Dokumentasi Lapangan"
+                  class="captured-media-preview hidden" style="width:100%; height:auto; max-height:300px; object-fit:contain; background:#090d16; border-radius:8px; display:block;" />
+                <video id="captured-video-preview" controls class="captured-media-preview hidden " style="width:100%; height:auto; max-height:300px; object-fit:contain; background:#090d16; border-radius:8px; display:block;" ></video>
+                <div id="captured-meta-caption" class="captured-meta-caption"></div>
+                <button type="button" id="btn-retake-media" class="btn btn-outline"
+                  style="margin-top:8px;padding:5px 11px;font-size:0.8rem;">
+                  ↻ Ambil Ulang Dokumentasi
+                </button>
+              </div>
+
+              <div class="camera-controls-row">
+                <button type="button" id="btn-open-camera" class="btn btn-outline" style="width:100%;">
+                  📸 Buka Kamera Lapangan
+                </button>
+                <button type="button" id="btn-capture-photo" class="btn btn-primary hidden" style="flex:1;">
+                  Jepret Foto Sekarang
+                </button>
+                <button type="button" id="btn-toggle-record" class="btn btn-primary hidden" style="flex:1;">
+                  ⏺ Mulai Rekam Video
+                </button>
+                <button type="button" id="btn-close-camera" class="btn btn-outline hidden">
+                  Tutup
+                </button>
+              </div>
+            </div>
+            <small id="err-rpt-media" class="field-error"></small>
           </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">Simpan Laporan Lapangan</button>
+          <button type="submit" id="btn-submit-petugas" class="btn btn-primary" style="width:100%;">
+            Simpan Laporan Lapangan
+          </button>
         </form>
       </div>
     </section>
@@ -143,4 +303,5 @@
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   <script type="module" src="js/pages/petugasApp.js"></script>
 </body>
+
 </html>

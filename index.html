@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/masyarakat.css" />
+  <link rel="stylesheet" href="css/masyarakat.css?v=3" />
 </head>
 
 <body>
@@ -53,7 +53,6 @@
         </div>
         <div class="gps-actions">
           <button type="button" id="btn-center-gps" class="btn btn-primary">Pusatkan ke Lokasi Saya</button>
-          <button type="button" id="btn-toggle-sim" class="btn btn-outline">Simulasi Peta: OFF</button>
         </div>
       </div>
 
@@ -71,15 +70,6 @@
           <span id="gps-accuracy" class="gps-box-value">-</span>
           <span id="gps-status" class="gps-subtext">Menunggu izin lokasi browser</span>
         </div>
-      </div>
-
-      <div id="sim-banner" class="sim-banner hidden">
-        <span><b>Mode Simulasi Peta Aktif:</b> Klik titik mana saja di peta (atau geser pin lokasi) untuk menguji radius
-          zona &amp; rute.</span>
-        <button type="button" id="btn-sim-near-fire" class="btn btn-outline"
-          style="padding:4px 10px;font-size:0.78rem;">
-          Uji Dekat Titik Api
-        </button>
       </div>
     </section>
 
@@ -261,8 +251,50 @@
                 placeholder="Kondisi angin, luas perkiraan, akses jalan..."></textarea>
             </div>
             <div class="form-group">
-              <label for="rpt-media">Bukti Foto / Video (Opsional)</label>
-              <input type="file" id="rpt-media" class="form-control" accept="image/*,video/*" />
+              <label>Bukti Kamera Langsung (Foto / Video) *</label>
+              <div id="live-camera-box" class="live-camera-box">
+                <div class="camera-mode-tabs">
+                  <button type="button" class="cam-mode-btn active" data-cam-mode="photo">
+                    📷 Foto Langsung
+                  </button>
+                  <button type="button" class="cam-mode-btn" data-cam-mode="video">
+                    🎥 Video Langsung (Maks. 10 dtk)
+                  </button>
+                </div>
+
+                <div id="camera-stream-wrap" class="camera-stream-wrap hidden">
+                  <video id="camera-video-preview" playsinline muted style="display:none;"></video>
+                  <canvas id="camera-live-canvas" class="camera-live-canvas"></canvas>
+                  <span id="camera-rec-badge" class="camera-rec-badge hidden">● REC 00:00 / 00:10</span>
+                  <div id="camera-status-text" class="camera-sub-note"></div>
+                </div>
+
+                <div id="captured-preview-wrap" class="captured-preview-wrap hidden">
+                  <img id="captured-photo-preview" alt="Hasil Jepretan Kamera" class="captured-media-preview hidden" />
+                  <video id="captured-video-preview" controls class="captured-media-preview hidden"></video>
+                  <div id="captured-meta-caption" class="captured-meta-caption"></div>
+                  <button type="button" id="btn-retake-media" class="btn btn-outline"
+                    style="margin-top:8px;padding:5px 11px;font-size:0.8rem;">
+                    ↻ Ambil Ulang Bukti Kamera
+                  </button>
+                </div>
+
+                <div class="camera-controls-row">
+                  <button type="button" id="btn-open-camera" class="btn btn-outline" style="width:100%;">
+                    📸 Buka Kamera Perangkat
+                  </button>
+                  <button type="button" id="btn-capture-photo" class="btn btn-primary hidden" style="flex:1;">
+                    Jepret Foto Sekarang
+                  </button>
+                  <button type="button" id="btn-toggle-record" class="btn btn-primary hidden" style="flex:1;">
+                    ⏺ Mulai Rekam Video
+                  </button>
+                  <button type="button" id="btn-close-camera" class="btn btn-outline hidden">
+                    Tutup
+                  </button>
+                </div>
+              </div>
+              <small id="err-rpt-media" class="field-error"></small>
             </div>
             <button type="submit" id="btn-submit-report" class="btn btn-primary" style="width:100%;">
               Kirim Laporan Kejadian

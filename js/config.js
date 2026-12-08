@@ -6,7 +6,6 @@ export const APP_CONFIG = {
   SESSION_OFFICER_KEY: 'jagarimba_officer_session',
   CRYPTO_PASSPHRASE: 'JAGARIMBA-GEOINT-AES256-KEY-2026',
   OFFICER_ACCOUNTS: [
-    { username: 'petugas1', password: '123', fullName: 'Komandan Regu Manggala Agni' },
-    { username: 'admin', password: '123', fullName: 'Operator Posko Karhutla' }
+    { username: 'petugas', password: 'petugas123', fullName: 'Komandan Regu Manggala Agni' },
   ]
 };

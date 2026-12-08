@@ -7,9 +7,15 @@ import { computeRoute } from "../services/routingService.js";
 import {
   getAllRawReports,
   decryptPayload,
+  decryptStegoMedia,
   saveEncryptedReport,
+  initEncryptedReportDataset,
+  exportEncryptedDatasetJson,
+  bindDatasetFileInProject,
+  verifyReport,
   markReportResolved,
 } from "../services/cryptoStorage.js";
+import { initLiveCameraCapture } from "../services/cameraCaptureService.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
   // 1. Cek Sesi Login Petugas
@@ -41,7 +47,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       );
       if (!found) {
         document.getElementById("login-error").textContent =
-          "Nama pengguna atau password petugas salah.";
+          "Nama pengguna atau kata sandi petugas salah.";
         return;
       }
       sessionStorage.setItem(
@@ -67,9 +73,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   let selectedRouteTarget = null;
   let reportPinMarker = null;
 
-  // 3. GPS Real-Time Petugas di Bagian Bawah Peta
+  // 3. Telemetri GPS Real-Time Unit Petugas
   const gpsCoordsEl = document.getElementById("officer-gps-coords");
   const gpsStatusEl = document.getElementById("officer-gps-status");
+  const gpsLiveDotEl = document.getElementById("gps-live-dot");
 
   startRealtimeGps(map, {
     label: "Unit Komando Petugas",
@@ -77,11 +84,17 @@ document.addEventListener("DOMContentLoaded", async () => {
     onUpdate: (coords, errMsg) => {
       if (!coords) return;
       officerGps = coords;
-      gpsCoordsEl.textContent = `${coords.lat.toFixed(5)}, ${coords.lng.toFixed(5)}`;
+      gpsCoordsEl.textContent = `${coords.lat.toFixed(6)}, ${coords.lng.toFixed(6)}`;
       gpsStatusEl.textContent = errMsg
         ? errMsg
         : `GPS Unit Aktif • Akurasi ±${Math.round(coords.accuracy)} m`;
     },
+  });
+
+  document.getElementById("btn-center-gps")?.addEventListener("click", () => {
+    if (officerGps) {
+      map.flyTo([officerGps.lat, officerGps.lng], 14);
+    }
   });
 
   // Switcher Basemap (Jalan & Satelit)
@@ -161,7 +174,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   document
     .getElementById("btn-refresh-infra")
-    .addEventListener("click", async () => {
+    ?.addEventListener("click", async () => {
       const c = map.getCenter();
       await pullInfraAt(c.lat, c.lng, true);
     });
@@ -174,6 +187,17 @@ document.addEventListener("DOMContentLoaded", async () => {
     }, 800);
   });
 
+  const layerLabels = {
+    laporan_baru: "Laporan Belum Teratasi",
+    hotspot: "Titik Api (NASA)",
+    sungai: "Sungai",
+    danau: "Danau",
+    kanal: "Kanal",
+    embung: "Embung",
+    sumur_bor: "Sumur Bor",
+    pos_damkar: "Pos Pemadam",
+  };
+
   document.querySelectorAll(".layer-toggle").forEach((checkbox) => {
     checkbox.addEventListener("change", async (e) => {
       const key = e.target.dataset.layer;
@@ -182,100 +206,191 @@ document.addEventListener("DOMContentLoaded", async () => {
         .classList.toggle("active", e.target.checked);
       registry.setLayerVisible(key, e.target.checked);
 
-      if (e.target.checked && key !== "hotspot" && key !== "laporan_baru") {
+      const infraStatus = document.getElementById("infra-status");
+      if (key === "hotspot") {
+        if (infraStatus) {
+          infraStatus.textContent = e.target.checked
+            ? `Menampilkan ${hotspots.length} titik api satelit (NASA) di peta.`
+            : "Layer Titik Api disembunyikan.";
+        }
+        return;
+      }
+
+      if (key === "laporan_baru") {
+        if (infraStatus) {
+          infraStatus.textContent = e.target.checked
+            ? "Menampilkan penanda laporan kebakaran belum teratasi."
+            : "Penanda laporan baru disembunyikan.";
+        }
+        return;
+      }
+
+      if (e.target.checked) {
         const c = map.getCenter();
-        await pullInfraAt(c.lat, c.lng, false);
+        if (!isAlreadyFetchedNear(c.lat, c.lng)) {
+          await pullInfraAt(c.lat, c.lng, false);
+        } else if (infraStatus) {
+          const count = Array.from(infraCacheMap.values()).filter(
+            (i) => i.category === key,
+          ).length;
+          infraStatus.textContent = `Menampilkan ${count} titik ${layerLabels[key] || key} yang tersinkron di area ini.`;
+        }
+      } else if (infraStatus) {
+        infraStatus.textContent = `Layer ${layerLabels[key] || key} disembunyikan.`;
       }
     });
   });
 
   // 5. Render & Dekripsi Daftar Laporan Masuk (Real-Time antar Tab via storage event)
   const reportListContainer = document.getElementById("incoming-reports-list");
+  const filterStatusSelect = document.getElementById("filter-report-status");
 
   async function refreshIncomingReports() {
-    const reports = getAllRawReports();
-    registry.renderNewReports(reports, (rpt) => {
-      handleSelectTarget({
-        name: `Laporan ${rpt.id} (${rpt.reporterName})`,
-        lat: rpt.lat,
-        lng: rpt.lng,
-      });
-      map.flyTo([rpt.lat, rpt.lng], 14);
-    });
+    const allReports = getAllRawReports();
+    const rawPreviewEl = document.getElementById("raw-encrypted-preview");
+    if (rawPreviewEl) {
+      const compactPreview = allReports.map((r) => ({
+        ...r,
+        stegoMedia: r.stegoMedia
+          ? `${r.stegoMedia.slice(0, 52)}... [PNG Stego ${r.stegoMedia.length} chars]`
+          : null,
+      }));
+      rawPreviewEl.textContent = JSON.stringify(compactPreview, null, 2);
+    }
 
-    const unresolvedCount = reports.filter((r) => r.status === "BARU").length;
+    // Dekripsi seluruh laporan lebih dulu untuk kebutuhan marker peta & kartu daftar
+    const decryptedReports = await Promise.all(
+      allReports.map(async (rpt) => {
+        const isEncrypted = rpt.isEncrypted !== false;
+        const namePlain = rpt.encryptedName
+          ? await decryptPayload(rpt.encryptedName)
+          : rpt.reporterName || "Anonim";
+        const phonePlain = rpt.encryptedPhone
+          ? await decryptPayload(rpt.encryptedPhone)
+          : rpt.phone || "-";
+        const causePlain = isEncrypted
+          ? await decryptPayload(rpt.encryptedCause)
+          : rpt.plainCause || "";
+        const notesPlain = isEncrypted
+          ? await decryptPayload(rpt.encryptedNotes)
+          : rpt.plainNotes || "";
+        const mediaPlain = isEncrypted
+          ? rpt.stegoMedia
+            ? await decryptStegoMedia(rpt.stegoMedia, rpt.mediaType)
+            : rpt.encryptedMedia
+              ? await decryptPayload(rpt.encryptedMedia)
+              : null
+          : rpt.plainMedia || null;
+
+        return {
+          ...rpt,
+          namePlain,
+          phonePlain,
+          causePlain,
+          notesPlain,
+          mediaPlain,
+        };
+      }),
+    );
+
+    registry.renderNewReports(
+      decryptedReports.map((r) => ({ ...r, reporterName: r.namePlain })),
+      (rpt) => {
+        handleSelectTarget({
+          name: `Laporan ${rpt.id} (${rpt.reporterName})`,
+          lat: rpt.lat,
+          lng: rpt.lng,
+        });
+        map.flyTo([rpt.lat, rpt.lng], 14);
+      },
+    );
+
+    const unresolvedCount = decryptedReports.filter((r) => r.status !== "TERATASI").length;
     document.getElementById("unresolved-count").textContent = unresolvedCount;
+
+    const filterValue = filterStatusSelect ? filterStatusSelect.value : "ALL";
+    const reports =
+      filterValue === "ALL"
+        ? decryptedReports
+        : decryptedReports.filter((r) => r.status === filterValue);
 
     if (reports.length === 0) {
       reportListContainer.innerHTML =
-        '<p style="color:#64748b;font-size:0.88rem;">Belum ada laporan kebakaran masuk.</p>';
+        '<p style="color:#64748b;font-size:0.88rem;">Tidak ada laporan kebakaran pada filter ini.</p>';
       return;
     }
 
     reportListContainer.innerHTML = "";
     for (const rpt of reports) {
-      const notesPlain = await decryptPayload(rpt.encryptedNotes);
-      const causePlain = await decryptPayload(rpt.encryptedCause);
-      const mediaPlain = rpt.encryptedMedia
-        ? await decryptPayload(rpt.encryptedMedia)
-        : null;
+      const isResolved = rpt.status === "TERATASI";
+      const isVerified = rpt.status === "TERVERIFIKASI";
+      const badgeColor = isResolved ? "#16a34a" : isVerified ? "#d97706" : "#dc2626";
+      const badgeText = isResolved
+        ? "TERATASI"
+        : isVerified
+          ? "TERVERIFIKASI (PUBLIK)"
+          : "MENUNGGU VERIFIKASI";
 
       const card = document.createElement("div");
-      card.style.cssText = `
-        border: 1px solid ${rpt.status === "BARU" ? "#f97316" : "#cbd5e1"};
-        background: ${rpt.status === "BARU" ? "#fff7ed" : "#f8fafc"};
-        border-radius: 10px;
-        padding: 12px;
-        margin-bottom: 10px;
-      `;
+      card.className = `report-card ${!isResolved ? "is-urgent" : ""}`;
 
       let mediaHtml = "";
-      if (mediaPlain) {
-        if (rpt.mediaType && rpt.mediaType.startsWith("video/")) {
-          mediaHtml = `<video src="${mediaPlain}" controls style="width:100%;max-height:180px;border-radius:8px;margin-top:8px;"></video>`;
-        } else {
-          mediaHtml = `<img src="${mediaPlain}" alt="Bukti Laporan" style="width:100%;max-height:180px;object-fit:cover;border-radius:8px;margin-top:8px;" />`;
-        }
+      if (rpt.mediaPlain) {
+        mediaHtml =
+          rpt.mediaType && rpt.mediaType.startsWith("video/")
+            ? `<video src="${rpt.mediaPlain}" controls class="report-media" style="width:100%; height:auto; max-height:300px; object-fit:contain; background:#090d16; border-radius:8px; display:block;"></video>`
+            : `<img src="${rpt.mediaPlain}" alt="Bukti Laporan" class="report-media" style="width:100%; height:auto; max-height:300px; object-fit:contain; background:#090d16; border-radius:8px; display:block;" />`;
       }
 
       card.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <strong>${rpt.id} • ${rpt.reporterName}</strong>
-          <span class="badge" style="background:${rpt.status === "BARU" ? "#dc2626" : "#16a34a"};color:#fff;">
-            ${rpt.status === "BARU" ? "BELUM TERATASI" : "TERATASI"}
+        <div class="report-card-top">
+          <strong>${rpt.id} • ${rpt.namePlain}</strong>
+          <span class="badge" style="background:${badgeColor};color:#fff;">
+            ${badgeText}
           </span>
         </div>
-        <div style="font-size:0.82rem;color:#57534e;margin-top:4px;">
-          Sumber: <b>${rpt.sourceRole}</b> | Kontak: <b>${rpt.phone}</b><br>
+        <div class="report-meta">
+          Sumber: <b>${rpt.sourceRole}</b> (AES-256 + Stego-PNG) • Kontak: <b>${rpt.phonePlain}</b><br>
           Koordinat: <code>${rpt.lat.toFixed(5)}, ${rpt.lng.toFixed(5)}</code>
         </div>
-        ${causePlain ? `<div style="font-size:0.84rem;margin-top:6px;"><b>Dugaan Penyebab:</b> ${causePlain}</div>` : ""}
-        ${notesPlain ? `<div style="font-size:0.84rem;margin-top:4px;"><b>Catatan (Terdekripsi):</b> ${notesPlain}</div>` : ""}
+        ${rpt.causePlain ? `<div class="report-detail"><b>Dugaan Penyebab:</b> ${rpt.causePlain}</div>` : ""}
+        ${rpt.notesPlain ? `<div class="report-detail"><b>Catatan:</b> ${rpt.notesPlain}</div>` : ""}
         ${mediaHtml}
-        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-outline btn-zoom-rpt" style="padding:5px 10px;font-size:0.8rem;">Fokus Peta & Set Rute</button>
-          ${
-            rpt.status === "BARU"
-              ? `<button type="button" class="btn btn-primary btn-resolve-rpt" style="padding:5px 10px;font-size:0.8rem;">Tandai Teratasi</button>`
-              : ""
-          }
+        <div class="report-actions">
+          <button type="button" class="btn btn-outline btn-zoom-rpt" style="padding:5px 10px;font-size:0.8rem;">Fokus Peta &amp; Set Rute</button>
+          ${rpt.status === "BARU"
+          ? `<button type="button" class="btn btn-outline btn-verify-rpt" style="padding:5px 10px;font-size:0.8rem;border-color:#d97706;color:#b45309;">Verifikasi Laporan</button>`
+          : ""
+        }
+          ${!isResolved
+          ? `<button type="button" class="btn btn-primary btn-resolve-rpt" style="padding:5px 10px;font-size:0.8rem;">Tandai Teratasi</button>`
+          : ""
+        }
         </div>
       `;
 
       card.querySelector(".btn-zoom-rpt").addEventListener("click", () => {
         map.flyTo([rpt.lat, rpt.lng], 14);
         handleSelectTarget({
-          name: `Laporan ${rpt.id} (${rpt.reporterName})`,
+          name: `Laporan ${rpt.id} (${rpt.namePlain})`,
           lat: rpt.lat,
           lng: rpt.lng,
         });
       });
 
+      const verifyBtn = card.querySelector(".btn-verify-rpt");
+      if (verifyBtn) {
+        verifyBtn.addEventListener("click", async () => {
+          await verifyReport(rpt.id);
+          await refreshIncomingReports();
+        });
+      }
+
       const resolveBtn = card.querySelector(".btn-resolve-rpt");
       if (resolveBtn) {
-        resolveBtn.addEventListener("click", () => {
-          markReportResolved(rpt.id);
-          refreshIncomingReports();
+        resolveBtn.addEventListener("click", async () => {
+          await markReportResolved(rpt.id);
+          await refreshIncomingReports();
         });
       }
 
@@ -283,7 +398,22 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   }
 
+  filterStatusSelect?.addEventListener("change", refreshIncomingReports);
+  await initEncryptedReportDataset();
   await refreshIncomingReports();
+
+  // Tombol unduh database/dataset riwayat laporan dalam bentuk terenkripsi (.json)
+  document.getElementById("btn-export-dataset")?.addEventListener("click", () => {
+    const blob = new Blob([exportEncryptedDatasetJson()], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "riwayat_laporan_encrypted.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  });
 
   window.addEventListener("storage", (e) => {
     if (e.key === APP_CONFIG.STORAGE_REPORTS_KEY) {
@@ -291,22 +421,89 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   });
 
-  // 6. Navigasi Rute Taktis Petugas (3 Rekomendasi Jalur)
-  const routePalette = ["#16a34a", "#2563eb", "#9333ea"]; // Hijau (Terdekat), Biru (Alt 2), Ungu (Alt 3)
+  // Tautkan langsung ke file data/riwayat_laporan_encrypted.json di folder proyek
+  const btnBindDataset = document.getElementById("btn-bind-dataset");
+  btnBindDataset?.addEventListener("click", async () => {
+    try {
+      const fileName = await bindDatasetFileInProject();
+      btnBindDataset.textContent = `✅ Tertaut: ${fileName}`;
+      alert(`File ${fileName} berhasil ditautkan! Setiap laporan baru akan langsung tersimpan ke file tersebut.`);
+    } catch (err) {
+      if (err.name !== "AbortError") alert(err.message);
+    }
+  });
 
-  function renderRouteSummaryHtml(targetTitle, routes) {
+  // 6. Navigasi Rute Taktis Petugas (3 Rekomendasi Jalur + Fokus 1 Jalur)
+  const routePalette = ["#16a34a", "#2563eb", "#9333ea"];
+
+  function renderInteractiveRoutePanel(
+    targetTitle,
+    routes,
+    selectedIndex = null,
+  ) {
+    const routeResultEl = document.getElementById("route-result");
+
+    const headerHtml = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--border);">
+        <span>Target Operasi: <b>${targetTitle}</b></span>
+        ${selectedIndex !== null
+        ? `<button type="button" id="btn-show-all-routes" class="btn btn-outline" style="padding:3px 9px;font-size:0.78rem;">Tampilkan Semua (${routes.length} Jalur)</button>`
+        : `<span style="font-size:0.76rem;color:var(--text-muted);">Klik salah satu jalur untuk fokus 1 rute saja</span>`
+      }
+      </div>
+    `;
+
     const listHtml = routes
       .map((r) => {
         const dotColor = routePalette[r.index - 1] || "#2563eb";
-        return (
-          `<div style="margin-top:5px;">` +
-          `<span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${dotColor};margin-right:6px;vertical-align:middle;"></span>` +
-          `<b>${r.label}:</b> ${r.distanceKm} km (~${r.durationMin} menit)` +
-          `</div>`
-        );
+        const isSelected = selectedIndex === r.index;
+        const isDimmed = selectedIndex !== null && !isSelected;
+
+        return `
+          <div class="route-option-item" data-route-index="${r.index}" style="
+            margin-top:6px;
+            padding:7px 10px;
+            border-radius:8px;
+            border: 1.5px solid ${isSelected ? dotColor : "#e2e8f0"};
+            background: ${isSelected ? "#fff7ed" : "#ffffff"};
+            opacity: ${isDimmed ? "0.45" : "1"};
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          ">
+            <div>
+              <span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${dotColor};margin-right:6px;vertical-align:middle;"></span>
+              <b>${r.label}:</b> ${r.distanceKm} km (~${r.durationMin} menit)
+            </div>
+            <span style="font-size:0.75rem;font-weight:600;color:${dotColor};">
+              ${isSelected ? "Aktif di Peta" : "Pilih Jalur"}
+            </span>
+          </div>
+        `;
       })
       .join("");
-    return `<div>Target: <b>${targetTitle}</b></div>` + listHtml;
+
+    routeResultEl.innerHTML = headerHtml + listHtml;
+
+    routeResultEl.querySelectorAll(".route-option-item").forEach((card) => {
+      card.addEventListener("click", () => {
+        const chosenIdx = Number(card.dataset.routeIndex);
+        registry.drawRoute(routes, chosenIdx, (clickedFromMapIdx) => {
+          renderInteractiveRoutePanel(targetTitle, routes, clickedFromMapIdx);
+        });
+        renderInteractiveRoutePanel(targetTitle, routes, chosenIdx);
+      });
+    });
+
+    document
+      .getElementById("btn-show-all-routes")
+      ?.addEventListener("click", () => {
+        registry.drawRoute(routes, null, (clickedFromMapIdx) => {
+          renderInteractiveRoutePanel(targetTitle, routes, clickedFromMapIdx);
+        });
+        renderInteractiveRoutePanel(targetTitle, routes, null);
+      });
   }
 
   document
@@ -330,11 +527,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         selectedRouteTarget.lng,
       );
 
-      registry.drawRoute(routes);
-      routeResultEl.innerHTML = renderRouteSummaryHtml(
-        selectedRouteTarget.name,
-        routes,
-      );
+      registry.drawRoute(routes, null, (clickedFromMapIdx) => {
+        renderInteractiveRoutePanel(
+          selectedRouteTarget.name,
+          routes,
+          clickedFromMapIdx,
+        );
+      });
+      renderInteractiveRoutePanel(selectedRouteTarget.name, routes, null);
     });
 
   document
@@ -370,8 +570,8 @@ document.addEventListener("DOMContentLoaded", async () => {
           const a =
             Math.sin(dLat / 2) ** 2 +
             Math.cos((officerGps.lat * Math.PI) / 180) *
-              Math.cos((w.lat * Math.PI) / 180) *
-              Math.sin(dLon / 2) ** 2;
+            Math.cos((w.lat * Math.PI) / 180) *
+            Math.sin(dLon / 2) ** 2;
           const distKm =
             6371 * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
           return { ...w, currentDistKm: distKm };
@@ -401,8 +601,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         nearest.lng,
       );
 
-      registry.drawRoute(routes);
-      routeResultEl.innerHTML = renderRouteSummaryHtml(targetLabel, routes);
+      registry.drawRoute(routes, null, (clickedFromMapIdx) => {
+        renderInteractiveRoutePanel(targetLabel, routes, clickedFromMapIdx);
+      });
+      renderInteractiveRoutePanel(targetLabel, routes, null);
+
       map.fitBounds(
         [
           [officerGps.lat, officerGps.lng],
@@ -416,24 +619,82 @@ document.addEventListener("DOMContentLoaded", async () => {
   const latInput = document.getElementById("rpt-lat");
   const lngInput = document.getElementById("rpt-lng");
 
+  const liveCamera = initLiveCameraCapture({
+  getGpsCoords: () => officerGps,
+  onCaptureComplete: (_file, meta) => {
+    if (meta?.coords && (!latInput.value || !lngInput.value)) {
+      const { lat, lng } = meta.coords;
+      latInput.value = lat.toFixed(6);
+      lngInput.value = lng.toFixed(6);
+      if (!reportPinMarker) {
+        reportPinMarker = L.marker([lat, lng], { draggable: true })
+          .addTo(map)
+          .bindPopup("Titik Lokasi Laporan Lapangan")
+          .openPopup();
+        reportPinMarker.on("dragend", () => {
+          const pos = reportPinMarker.getLatLng();
+          latInput.value = pos.lat.toFixed(6);
+          lngInput.value = pos.lng.toFixed(6);
+        });
+      } else {
+        reportPinMarker.setLatLng([lat, lng]).openPopup();
+      }
+    }
+  },
+});
+
+  function clearReportCoordinates() {
+    latInput.value = "";
+    lngInput.value = "";
+    if (reportPinMarker) {
+      map.removeLayer(reportPinMarker);
+      reportPinMarker = null;
+    }
+  }
+
+  document
+    .getElementById("btn-clear-report-coords")
+    ?.addEventListener("click", clearReportCoordinates);
+
   map.on("click", (e) => {
-    latInput.value = e.latlng.lat.toFixed(6);
-    lngInput.value = e.latlng.lng.toFixed(6);
+    const { lat, lng } = e.latlng;
+
+    latInput.value = lat.toFixed(6);
+    lngInput.value = lng.toFixed(6);
     if (!reportPinMarker) {
-      reportPinMarker = L.marker([e.latlng.lat, e.latlng.lng]).addTo(map);
+      reportPinMarker = L.marker([lat, lng], { draggable: true })
+        .addTo(map)
+        .bindPopup("Titik Lokasi Laporan Lapangan")
+        .openPopup();
+      reportPinMarker.on("dragend", () => {
+        const pos = reportPinMarker.getLatLng();
+        latInput.value = pos.lat.toFixed(6);
+        lngInput.value = pos.lng.toFixed(6);
+      });
     } else {
-      reportPinMarker.setLatLng(e.latlng);
+      reportPinMarker.setLatLng([lat, lng]).openPopup();
     }
   });
 
   document
-    .getElementById("form-laporan-petugas")
-    .addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!latInput.value || !lngInput.value) {
-        alert("Klik titik kejadian di peta terlebih dahulu.");
-        return;
-      }
+  .getElementById("form-laporan-petugas")
+  .addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!liveCamera || !liveCamera.validateRequired()) {
+      return;
+    }
+
+    if (!latInput.value || !lngInput.value) {
+      alert("Klik titik kejadian di peta terlebih dahulu.");
+      return;
+    }
+
+    const mediaFile = liveCamera.getCapturedFile();
+    const submitBtn = document.getElementById("btn-submit-petugas");
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Menyimpan...";
+
+    try {
       await saveEncryptedReport({
         reporterName: document.getElementById("rpt-name").value.trim(),
         phone: document.getElementById("rpt-phone").value.trim(),
@@ -441,11 +702,23 @@ document.addEventListener("DOMContentLoaded", async () => {
         lng: lngInput.value,
         suspectedCause: document.getElementById("rpt-cause").value.trim(),
         notes: document.getElementById("rpt-notes").value.trim(),
-        mediaFile: document.getElementById("rpt-media").files[0] || null,
+        mediaFile,
         sourceRole: "Petugas",
       });
       e.target.reset();
+      liveCamera.reset();
+      clearReportCoordinates();
       await refreshIncomingReports();
-      alert("Laporan lapangan petugas berhasil dicatat dan dienkripsi.");
-    });
+      alert(
+        "Laporan lapangan petugas berhasil disimpan dan langsung ditayangkan ke peta masyarakat.",
+      );
+    } catch (err) {
+      alert(
+        "Gagal menyimpan file bukti (pastikan ukuran file tidak melebihi batas penyimpanan browser).",
+      );
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Simpan Laporan Lapangan";
+    }
+  });
 });
