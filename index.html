@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JAGARIMBA — Portal Pemantauan & Pelaporan Karhutla Masyarakat</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/masyarakat.css" />
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="brand-wrap">
+      <div class="brand-badge" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <path d="M12 8v4" />
+          <path d="M12 16h.01" />
+        </svg>
+      </div>
+      <div>
+        <h1>JAGARIMBA • Portal Masyarakat</h1>
+        <div class="subtitle">Sistem Informasi Geografis Peringatan Dini & Pelaporan Kebakaran Hutan dan Lahan</div>
+      </div>
+    </div>
+    <a href="petugas.html" target="_blank" class="btn btn-portal-link">
+      <span>Portal Petugas</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12" />
+        <polyline points="12 5 19 12 12 19" />
+      </svg>
+    </a>
+  </header>
+
+  <main class="container">
+    <!-- Koordinat GPS Pengguna Real-Time di Bagian Atas -->
+    <section class="gps-bar">
+      <div class="gps-header-row">
+        <div class="gps-title">
+          <span id="gps-live-dot" class="live-dot"></span>
+          <span>KOORDINAT GPS ANDA (REAL-TIME)</span>
+        </div>
+        <div class="gps-actions">
+          <button type="button" id="btn-center-gps" class="btn btn-primary">Pusatkan ke Lokasi Saya</button>
+          <button type="button" id="btn-toggle-sim" class="btn btn-outline">Simulasi Peta: OFF</button>
+        </div>
+      </div>
+
+      <div class="gps-boxes">
+        <div class="gps-box">
+          <span class="gps-box-label">LATITUDE</span>
+          <span id="gps-lat" class="gps-box-value">Mendeteksi...</span>
+        </div>
+        <div class="gps-box">
+          <span class="gps-box-label">LONGITUDE</span>
+          <span id="gps-lng" class="gps-box-value">Mendeteksi...</span>
+        </div>
+        <div class="gps-box">
+          <span class="gps-box-label">AKURASI &amp; STATUS SINYAL</span>
+          <span id="gps-accuracy" class="gps-box-value">-</span>
+          <span id="gps-status" class="gps-subtext">Menunggu izin lokasi browser</span>
+        </div>
+      </div>
+
+      <div id="sim-banner" class="sim-banner hidden">
+        <span><b>Mode Simulasi Peta Aktif:</b> Klik titik mana saja di peta (atau geser pin lokasi) untuk menguji radius
+          zona &amp; rute.</span>
+        <button type="button" id="btn-sim-near-fire" class="btn btn-outline"
+          style="padding:4px 10px;font-size:0.78rem;">
+          Uji Dekat Titik Api
+        </button>
+      </div>
+    </section>
+
+    <!-- Kontrol Pilihan Layer Peta (Rapi: muncul sesuai pilihan) -->
+    <section class="control-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <strong style="font-size:0.9rem;color:var(--primary-dark);">Pilih Titik yang Ditampilkan di Peta:</strong>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select id="filter-province" class="form-control" style="width:auto;padding:5px 10px;font-size:0.82rem;">
+            <option value="">Rekap Provinsi (SiPongi+)</option>
+          </select>
+          <select id="filter-regency" class="form-control" style="width:auto;padding:5px 10px;font-size:0.82rem;">
+            <option value="">-- Kabupaten/Kota --</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="toggle-group">
+        <label class="toggle-chip"><input type="checkbox" class="layer-toggle" data-layer="hotspot" /> 🔥 Titik Api
+          (NASA)</label>
+        <label class="toggle-chip"><input type="checkbox" class="layer-toggle" data-layer="sungai" /> 🌊 Sungai</label>
+        <label class="toggle-chip"><input type="checkbox" class="layer-toggle" data-layer="danau" /> 🏞️ Danau</label>
+        <label class="toggle-chip"><input type="checkbox" class="layer-toggle" data-layer="kanal" /> 🛶 Kanal</label>
+        <label class="toggle-chip"><input type="checkbox" class="layer-toggle" data-layer="embung" /> 💧 Embung</label>
+        <label class="toggle-chip"><input type="checkbox" class="layer-toggle" data-layer="sumur_bor" /> ⛲ Sumur
+          Bor</label>
+        <label class="toggle-chip"><input type="checkbox" class="layer-toggle" data-layer="pos_damkar" /> 🚒 Pos
+          Pemadam</label>
+      </div>
+      <div id="infra-status" style="font-size:0.78rem;color:var(--text-muted);">
+        Centang kategori di atas untuk memunculkan penanda pada peta.
+      </div>
+    </section>
+
+    <!-- Peta Interaktif Jalan & Satelit -->
+    <section class="map-wrapper">
+      <div class="basemap-switcher">
+        <button type="button" class="basemap-btn active" data-mode="street">Peta Jalan</button>
+        <button type="button" class="basemap-btn" data-mode="satellite">Satelit</button>
+      </div>
+      <div id="map"></div>
+    </section>
+
+    <!-- Bagian Bawah: Navigasi Rute, Cek Radius & Form Laporan Terenkripsi -->
+    <section class="grid-two">
+      <div class="card accordion-card">
+        <button type="button" class="accordion-header" data-accordion-toggle="panel-navigasi" aria-expanded="false">
+          <div class="accordion-title-group">
+            <span class="accordion-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+              </svg>
+            </span>
+            <div>
+              <h2>Navigasi Rute &amp; Cek Radius</h2>
+              <span class="accordion-subtitle">Hitung rute terdekat &amp; pantau zona aman</span>
+            </div>
+          </div>
+          <span class="accordion-chevron-wrap">
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </span>
+        </button>
+
+        <div id="panel-navigasi" class="accordion-body hidden">
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:12px;">
+            Klik salah satu penanda <b>Titik Api</b>, <b>Sumber Air</b>, atau <b>Pos Pemadam</b> di peta untuk
+            menentukan tujuan rute dari posisi GPS Anda saat ini.
+          </p>
+          <div class="form-group">
+            <label>Tujuan Terpilih</label>
+            <div id="route-target-label"
+              style="padding:8px 11px;background:var(--bg-page);border:1px solid var(--border);border-radius:8px;font-size:0.86rem;">
+              Belum ada titik tujuan yang diklik di peta
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="btn-calc-route" class="btn btn-primary">Tampilkan Rute & Hitung Jarak</button>
+            <button type="button" id="btn-nearest-water" class="btn btn-outline">Rute Sumber Air Terdekat</button>
+          </div>
+          <div id="route-result" style="margin-top:12px;font-size:0.88rem;color:var(--primary-dark);"></div>
+
+          <!-- Cek Keamanan Radius dari Lokasi Anda (Slider Bebas) -->
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <strong style="font-size:0.9rem;color:var(--primary-dark);">Cek Keamanan Radius Sekitar Anda</strong>
+              <span id="radius-value-label" style="font-size:0.86rem;font-weight:700;color:var(--primary);">
+                2.000 m (2 km)
+              </span>
+            </div>
+            <p style="font-size:0.82rem;color:var(--text-muted);margin:4px 0 8px;">
+              Geser slider untuk menentukan jarak pemantauan (50 m – 15 km) di sekitar posisi GPS Anda.
+            </p>
+            <input type="range" id="radius-slider" min="50" max="15000" step="50" value="2000"
+              style="width:100%;accent-color:var(--primary);cursor:pointer;margin-bottom:8px;" />
+            <div
+              style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--text-muted);margin-top:-6px;margin-bottom:10px;">
+              <span>50 m</span>
+              <span>5 km</span>
+              <span>10 km</span>
+              <span>15 km</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button type="button" id="btn-check-radius" class="btn btn-primary"
+                style="padding:6px 12px;font-size:0.84rem;">
+                Cek Zona Aman
+              </button>
+              <button type="button" id="btn-clear-radius" class="btn btn-outline"
+                style="padding:6px 10px;font-size:0.82rem;">
+                Hapus Lingkaran
+              </button>
+            </div>
+            <div id="radius-check-result" style="margin-top:10px;font-size:0.85rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card accordion-card">
+        <button type="button" class="accordion-header" data-accordion-toggle="panel-laporan" aria-expanded="false">
+          <div class="accordion-title-group">
+            <span class="accordion-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="12" y1="18" x2="12" y2="12"></line>
+                <line x1="9" y1="15" x2="15" y2="15"></line>
+              </svg>
+            </span>
+            <div>
+              <h2>Laporkan Kejadian Kebakaran</h2>
+              <span class="accordion-subtitle">Kirim titik lokasi &amp; bukti lapangan ke posko</span>
+            </div>
+          </div>
+          <span class="accordion-chevron-wrap">
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </span>
+        </button>
+
+        <div id="panel-laporan" class="accordion-body hidden">
+          <form id="form-laporan" style="margin-top:10px;">
+            <div class="form-group">
+              <label for="rpt-name">Nama Pelapor *</label>
+              <input type="text" id="rpt-name" class="form-control" required placeholder="Masukkan nama lengkap Anda" />
+              <small id="err-rpt-name" class="field-error"></small>
+            </div>
+            <div class="form-group">
+              <label for="rpt-phone">Nomor yang Bisa Dihubungi (HP/WhatsApp) *</label>
+              <input type="tel" id="rpt-phone" inputmode="numeric" class="form-control" required
+                placeholder="Contoh: 081234567890" />
+              <small id="err-rpt-phone" class="field-error"></small>
+            </div>
+            <div class="form-group">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <label style="margin-bottom:0;">Koordinat Lokasi Kebakaran (Klik Peta di Atas) *</label>
+                <button type="button" id="btn-clear-report-coords" class="btn-link-danger">
+                  Hapus Koordinat
+                </button>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <input type="text" id="rpt-lat" class="form-control" readonly required placeholder="Latitude" />
+                <input type="text" id="rpt-lng" class="form-control" readonly required placeholder="Longitude" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="rpt-cause">Dugaan Penyebab Kebakaran (Opsional)</label>
+              <input type="text" id="rpt-cause" class="form-control"
+                placeholder="Misal: Pembukaan lahan, puntung rokok, dll." />
+            </div>
+            <div class="form-group">
+              <label for="rpt-notes">Pesan Tambahan (Opsional)</label>
+              <textarea id="rpt-notes" class="form-control" rows="2"
+                placeholder="Kondisi angin, luas perkiraan, akses jalan..."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="rpt-media">Bukti Foto / Video (Opsional)</label>
+              <input type="file" id="rpt-media" class="form-control" accept="image/*,video/*" />
+            </div>
+            <button type="submit" id="btn-submit-report" class="btn btn-primary" style="width:100%;">
+              Kirim Laporan Kejadian
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script type="module" src="js/pages/masyarakatApp.js"></script>
+</body>
+
+</html>

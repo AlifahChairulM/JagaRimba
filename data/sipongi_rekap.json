@@ -1,0 +1,1477 @@
+[
+  {
+    "province": "Aceh",
+    "regency": "ACEH SELATAN",
+    "counter": 2
+  },
+  {
+    "province": "Aceh",
+    "regency": "ACEH SINGKIL",
+    "counter": 2
+  },
+  {
+    "province": "Aceh",
+    "regency": "BIREUEN",
+    "counter": 1
+  },
+  {
+    "province": "Aceh",
+    "regency": "KOTA SUBULUSSALAM",
+    "counter": 2
+  },
+  {
+    "province": "Aceh",
+    "regency": "NAGAN RAYA",
+    "counter": 1
+  },
+  {
+    "province": "Banten",
+    "regency": "LEBAK",
+    "counter": 1
+  },
+  {
+    "province": "Banten",
+    "regency": "PANDEGLANG",
+    "counter": 10
+  },
+  {
+    "province": "Bengkulu",
+    "regency": "BENGKULU TENGAH",
+    "counter": 2
+  },
+  {
+    "province": "Bengkulu",
+    "regency": "BENGKULU UTARA",
+    "counter": 4
+  },
+  {
+    "province": "Bengkulu",
+    "regency": "KAUR",
+    "counter": 4
+  },
+  {
+    "province": "Bengkulu",
+    "regency": "LEBONG",
+    "counter": 1
+  },
+  {
+    "province": "Bengkulu",
+    "regency": "REJANG LEBONG",
+    "counter": 4
+  },
+  {
+    "province": "Daerah Istimewa Yogyakarta",
+    "regency": "BANTUL",
+    "counter": 2
+  },
+  {
+    "province": "Gorontalo",
+    "regency": "BOALEMO",
+    "counter": 1
+  },
+  {
+    "province": "Gorontalo",
+    "regency": "BONE BOLANGO",
+    "counter": 4
+  },
+  {
+    "province": "Gorontalo",
+    "regency": "GORONTALO",
+    "counter": 5
+  },
+  {
+    "province": "Gorontalo",
+    "regency": "GORONTALO UTARA",
+    "counter": 8
+  },
+  {
+    "province": "Gorontalo",
+    "regency": "PAHUWATO",
+    "counter": 1
+  },
+  {
+    "province": "Jambi",
+    "regency": "BATANGHARI",
+    "counter": 24
+  },
+  {
+    "province": "Jambi",
+    "regency": "BUNGO",
+    "counter": 4
+  },
+  {
+    "province": "Jambi",
+    "regency": "MERANGIN",
+    "counter": 3
+  },
+  {
+    "province": "Jambi",
+    "regency": "MUARO JAMBI",
+    "counter": 32
+  },
+  {
+    "province": "Jambi",
+    "regency": "SAROLANGUN",
+    "counter": 36
+  },
+  {
+    "province": "Jambi",
+    "regency": "TANJUNG JABUNG BARAT",
+    "counter": 12
+  },
+  {
+    "province": "Jambi",
+    "regency": "TANJUNG JABUNG TIMUR",
+    "counter": 49
+  },
+  {
+    "province": "Jambi",
+    "regency": "TEBO",
+    "counter": 21
+  },
+  {
+    "province": "Jawa Barat",
+    "regency": "BANDUNG BARAT",
+    "counter": 1
+  },
+  {
+    "province": "Jawa Barat",
+    "regency": "CIANJUR",
+    "counter": 4
+  },
+  {
+    "province": "Jawa Barat",
+    "regency": "GARUT",
+    "counter": 3
+  },
+  {
+    "province": "Jawa Barat",
+    "regency": "INDRAMAYU",
+    "counter": 6
+  },
+  {
+    "province": "Jawa Barat",
+    "regency": "MAJALENGKA",
+    "counter": 6
+  },
+  {
+    "province": "Jawa Barat",
+    "regency": "PANGANDARAN",
+    "counter": 1
+  },
+  {
+    "province": "Jawa Barat",
+    "regency": "SUBANG",
+    "counter": 2
+  },
+  {
+    "province": "Jawa Barat",
+    "regency": "SUKABUMI",
+    "counter": 5
+  },
+  {
+    "province": "Jawa Barat",
+    "regency": "SUMEDANG",
+    "counter": 1
+  },
+  {
+    "province": "Jawa Tengah",
+    "regency": "BLORA",
+    "counter": 2
+  },
+  {
+    "province": "Jawa Tengah",
+    "regency": "BREBES",
+    "counter": 2
+  },
+  {
+    "province": "Jawa Tengah",
+    "regency": "CILACAP",
+    "counter": 1
+  },
+  {
+    "province": "Jawa Tengah",
+    "regency": "DEMAK",
+    "counter": 3
+  },
+  {
+    "province": "Jawa Tengah",
+    "regency": "JEPARA",
+    "counter": 3
+  },
+  {
+    "province": "Jawa Tengah",
+    "regency": "KARANGANYAR",
+    "counter": 1
+  },
+  {
+    "province": "Jawa Tengah",
+    "regency": "KOTA SEMARANG",
+    "counter": 1
+  },
+  {
+    "province": "Jawa Tengah",
+    "regency": "KUDUS",
+    "counter": 4
+  },
+  {
+    "province": "Jawa Tengah",
+    "regency": "PATI",
+    "counter": 1
+  },
+  {
+    "province": "Jawa Tengah",
+    "regency": "PEMALANG",
+    "counter": 1
+  },
+  {
+    "province": "Jawa Tengah",
+    "regency": "SUKOHARJO",
+    "counter": 2
+  },
+  {
+    "province": "Jawa Tengah",
+    "regency": "WONOGIRI",
+    "counter": 2
+  },
+  {
+    "province": "Jawa Timur",
+    "regency": "BANYUWANGI",
+    "counter": 14
+  },
+  {
+    "province": "Jawa Timur",
+    "regency": "BLITAR",
+    "counter": 2
+  },
+  {
+    "province": "Jawa Timur",
+    "regency": "BOJONEGORO",
+    "counter": 2
+  },
+  {
+    "province": "Jawa Timur",
+    "regency": "BONDOWOSO",
+    "counter": 18
+  },
+  {
+    "province": "Jawa Timur",
+    "regency": "JEMBER",
+    "counter": 5
+  },
+  {
+    "province": "Jawa Timur",
+    "regency": "JOMBANG",
+    "counter": 3
+  },
+  {
+    "province": "Jawa Timur",
+    "regency": "KEDIRI",
+    "counter": 1
+  },
+  {
+    "province": "Jawa Timur",
+    "regency": "KOTA SURABAYA",
+    "counter": 1
+  },
+  {
+    "province": "Jawa Timur",
+    "regency": "LAMONGAN",
+    "counter": 1
+  },
+  {
+    "province": "Jawa Timur",
+    "regency": "LUMAJANG",
+    "counter": 14
+  },
+  {
+    "province": "Jawa Timur",
+    "regency": "MALANG",
+    "counter": 31
+  },
+  {
+    "province": "Jawa Timur",
+    "regency": "MOJOKERTO",
+    "counter": 4
+  },
+  {
+    "province": "Jawa Timur",
+    "regency": "NGANJUK",
+    "counter": 6
+  },
+  {
+    "province": "Jawa Timur",
+    "regency": "NGAWI",
+    "counter": 1
+  },
+  {
+    "province": "Jawa Timur",
+    "regency": "PACITAN",
+    "counter": 1
+  },
+  {
+    "province": "Jawa Timur",
+    "regency": "PASURUAN",
+    "counter": 5
+  },
+  {
+    "province": "Jawa Timur",
+    "regency": "PONOROGO",
+    "counter": 6
+  },
+  {
+    "province": "Jawa Timur",
+    "regency": "PROBOLINGGO",
+    "counter": 9
+  },
+  {
+    "province": "Jawa Timur",
+    "regency": "SIDOARJO",
+    "counter": 1
+  },
+  {
+    "province": "Jawa Timur",
+    "regency": "SITUBONDO",
+    "counter": 11
+  },
+  {
+    "province": "Jawa Timur",
+    "regency": "SUMENEP",
+    "counter": 1
+  },
+  {
+    "province": "Kalimantan Barat",
+    "regency": "BENGKAYANG",
+    "counter": 39
+  },
+  {
+    "province": "Kalimantan Barat",
+    "regency": "KAPUAS HULU",
+    "counter": 106
+  },
+  {
+    "province": "Kalimantan Barat",
+    "regency": "KAYONG UTARA",
+    "counter": 92
+  },
+  {
+    "province": "Kalimantan Barat",
+    "regency": "KETAPANG",
+    "counter": 1145
+  },
+  {
+    "province": "Kalimantan Barat",
+    "regency": "KOTA PONTIANAK",
+    "counter": 1
+  },
+  {
+    "province": "Kalimantan Barat",
+    "regency": "KOTA SINGKAWANG",
+    "counter": 3
+  },
+  {
+    "province": "Kalimantan Barat",
+    "regency": "KUBU RAYA",
+    "counter": 143
+  },
+  {
+    "province": "Kalimantan Barat",
+    "regency": "LANDAK",
+    "counter": 118
+  },
+  {
+    "province": "Kalimantan Barat",
+    "regency": "MELAWI",
+    "counter": 139
+  },
+  {
+    "province": "Kalimantan Barat",
+    "regency": "MEMPAWAH",
+    "counter": 19
+  },
+  {
+    "province": "Kalimantan Barat",
+    "regency": "SAMBAS",
+    "counter": 10
+  },
+  {
+    "province": "Kalimantan Barat",
+    "regency": "SANGGAU",
+    "counter": 313
+  },
+  {
+    "province": "Kalimantan Barat",
+    "regency": "SEKADAU",
+    "counter": 72
+  },
+  {
+    "province": "Kalimantan Barat",
+    "regency": "SINTANG",
+    "counter": 144
+  },
+  {
+    "province": "Kalimantan Selatan",
+    "regency": "BALANGAN",
+    "counter": 9
+  },
+  {
+    "province": "Kalimantan Selatan",
+    "regency": "BANJAR",
+    "counter": 93
+  },
+  {
+    "province": "Kalimantan Selatan",
+    "regency": "BARITO KUALA",
+    "counter": 44
+  },
+  {
+    "province": "Kalimantan Selatan",
+    "regency": "HULU SUNGAI SELATAN",
+    "counter": 87
+  },
+  {
+    "province": "Kalimantan Selatan",
+    "regency": "HULU SUNGAI TENGAH",
+    "counter": 12
+  },
+  {
+    "province": "Kalimantan Selatan",
+    "regency": "HULU SUNGAI UTARA",
+    "counter": 30
+  },
+  {
+    "province": "Kalimantan Selatan",
+    "regency": "KOTA BANJARBARU",
+    "counter": 14
+  },
+  {
+    "province": "Kalimantan Selatan",
+    "regency": "KOTABARU",
+    "counter": 56
+  },
+  {
+    "province": "Kalimantan Selatan",
+    "regency": "TABALONG",
+    "counter": 6
+  },
+  {
+    "province": "Kalimantan Selatan",
+    "regency": "TANAH BUMBU",
+    "counter": 38
+  },
+  {
+    "province": "Kalimantan Selatan",
+    "regency": "TANAH LAUT",
+    "counter": 66
+  },
+  {
+    "province": "Kalimantan Selatan",
+    "regency": "TAPIN",
+    "counter": 39
+  },
+  {
+    "province": "Kalimantan Tengah",
+    "regency": "BARITO SELATAN",
+    "counter": 43
+  },
+  {
+    "province": "Kalimantan Tengah",
+    "regency": "BARITO TIMUR",
+    "counter": 10
+  },
+  {
+    "province": "Kalimantan Tengah",
+    "regency": "BARITO UTARA",
+    "counter": 12
+  },
+  {
+    "province": "Kalimantan Tengah",
+    "regency": "GUNUNG MAS",
+    "counter": 34
+  },
+  {
+    "province": "Kalimantan Tengah",
+    "regency": "KAPUAS",
+    "counter": 321
+  },
+  {
+    "province": "Kalimantan Tengah",
+    "regency": "KATINGAN",
+    "counter": 144
+  },
+  {
+    "province": "Kalimantan Tengah",
+    "regency": "KOTA PALANGKARAYA",
+    "counter": 141
+  },
+  {
+    "province": "Kalimantan Tengah",
+    "regency": "KOTAWARINGIN BARAT",
+    "counter": 331
+  },
+  {
+    "province": "Kalimantan Tengah",
+    "regency": "KOTAWARINGIN TIMUR",
+    "counter": 622
+  },
+  {
+    "province": "Kalimantan Tengah",
+    "regency": "LAMANDAU",
+    "counter": 90
+  },
+  {
+    "province": "Kalimantan Tengah",
+    "regency": "MURUNG RAYA",
+    "counter": 12
+  },
+  {
+    "province": "Kalimantan Tengah",
+    "regency": "PULANG PISAU",
+    "counter": 555
+  },
+  {
+    "province": "Kalimantan Tengah",
+    "regency": "SERUYAN",
+    "counter": 424
+  },
+  {
+    "province": "Kalimantan Tengah",
+    "regency": "SUKAMARA",
+    "counter": 154
+  },
+  {
+    "province": "Kalimantan Timur",
+    "regency": "BERAU",
+    "counter": 133
+  },
+  {
+    "province": "Kalimantan Timur",
+    "regency": "KUTAI BARAT",
+    "counter": 37
+  },
+  {
+    "province": "Kalimantan Timur",
+    "regency": "KUTAI KARTANEGARA",
+    "counter": 105
+  },
+  {
+    "province": "Kalimantan Timur",
+    "regency": "KUTAI TIMUR",
+    "counter": 80
+  },
+  {
+    "province": "Kalimantan Timur",
+    "regency": "MAHAKAM ULU",
+    "counter": 9
+  },
+  {
+    "province": "Kalimantan Timur",
+    "regency": "PASER",
+    "counter": 81
+  },
+  {
+    "province": "Kalimantan Timur",
+    "regency": "PENAJAM PASER UTARA",
+    "counter": 1
+  },
+  {
+    "province": "Kalimantan Utara",
+    "regency": "BULUNGAN",
+    "counter": 60
+  },
+  {
+    "province": "Kalimantan Utara",
+    "regency": "MALINAU",
+    "counter": 44
+  },
+  {
+    "province": "Kalimantan Utara",
+    "regency": "NUNUKAN",
+    "counter": 1
+  },
+  {
+    "province": "Kepulauan Bangka Belitung",
+    "regency": "BANGKA",
+    "counter": 20
+  },
+  {
+    "province": "Kepulauan Bangka Belitung",
+    "regency": "BANGKA BARAT",
+    "counter": 10
+  },
+  {
+    "province": "Kepulauan Bangka Belitung",
+    "regency": "BANGKA SELATAN",
+    "counter": 50
+  },
+  {
+    "province": "Kepulauan Bangka Belitung",
+    "regency": "BANGKA TENGAH",
+    "counter": 27
+  },
+  {
+    "province": "Kepulauan Bangka Belitung",
+    "regency": "BELITUNG",
+    "counter": 9
+  },
+  {
+    "province": "Kepulauan Bangka Belitung",
+    "regency": "BELITUNG TIMUR",
+    "counter": 11
+  },
+  {
+    "province": "Kepulauan Bangka Belitung",
+    "regency": "KOTA PANGKAL PINANG",
+    "counter": 1
+  },
+  {
+    "province": "Kepulauan Riau",
+    "regency": "BINTAN",
+    "counter": 2
+  },
+  {
+    "province": "Kepulauan Riau",
+    "regency": "KARIMUN",
+    "counter": 1
+  },
+  {
+    "province": "Kepulauan Riau",
+    "regency": "LINGGA",
+    "counter": 8
+  },
+  {
+    "province": "Kepulauan Riau",
+    "regency": "NATUNA",
+    "counter": 16
+  },
+  {
+    "province": "Lampung",
+    "regency": "LAMPUNG SELATAN",
+    "counter": 8
+  },
+  {
+    "province": "Lampung",
+    "regency": "LAMPUNG TENGAH",
+    "counter": 13
+  },
+  {
+    "province": "Lampung",
+    "regency": "LAMPUNG TIMUR",
+    "counter": 16
+  },
+  {
+    "province": "Lampung",
+    "regency": "LAMPUNG UTARA",
+    "counter": 3
+  },
+  {
+    "province": "Lampung",
+    "regency": "MESUJI",
+    "counter": 19
+  },
+  {
+    "province": "Lampung",
+    "regency": "PESAWARAN",
+    "counter": 3
+  },
+  {
+    "province": "Lampung",
+    "regency": "PESISIR BARAT",
+    "counter": 4
+  },
+  {
+    "province": "Lampung",
+    "regency": "TULANG BAWANG",
+    "counter": 46
+  },
+  {
+    "province": "Lampung",
+    "regency": "TULANG BAWANG BARAT",
+    "counter": 13
+  },
+  {
+    "province": "Lampung",
+    "regency": "WAY KANAN",
+    "counter": 16
+  },
+  {
+    "province": "Maluku",
+    "regency": "BURU",
+    "counter": 172
+  },
+  {
+    "province": "Maluku",
+    "regency": "BURU SELATAN",
+    "counter": 22
+  },
+  {
+    "province": "Maluku",
+    "regency": "KEPULAUAN ARU",
+    "counter": 7
+  },
+  {
+    "province": "Maluku",
+    "regency": "KEPULAUAN TANIMBAR",
+    "counter": 26
+  },
+  {
+    "province": "Maluku",
+    "regency": "MALUKU BARAT DAYA",
+    "counter": 10
+  },
+  {
+    "province": "Maluku",
+    "regency": "MALUKU TENGAH",
+    "counter": 27
+  },
+  {
+    "province": "Maluku",
+    "regency": "MALUKU TENGGARA",
+    "counter": 5
+  },
+  {
+    "province": "Maluku",
+    "regency": "SERAM BAGIAN BARAT",
+    "counter": 10
+  },
+  {
+    "province": "Maluku",
+    "regency": "SERAM BAGIAN TIMUR",
+    "counter": 17
+  },
+  {
+    "province": "Maluku Utara",
+    "regency": "HALMAHERA BARAT",
+    "counter": 8
+  },
+  {
+    "province": "Maluku Utara",
+    "regency": "HALMAHERA SELATAN",
+    "counter": 4
+  },
+  {
+    "province": "Maluku Utara",
+    "regency": "HALMAHERA TENGAH",
+    "counter": 13
+  },
+  {
+    "province": "Maluku Utara",
+    "regency": "HALMAHERA TIMUR",
+    "counter": 20
+  },
+  {
+    "province": "Maluku Utara",
+    "regency": "HALMAHERA UTARA",
+    "counter": 36
+  },
+  {
+    "province": "Maluku Utara",
+    "regency": "PULAU MOROTAI",
+    "counter": 1
+  },
+  {
+    "province": "Nusa Tenggara Barat",
+    "regency": "BIMA",
+    "counter": 42
+  },
+  {
+    "province": "Nusa Tenggara Barat",
+    "regency": "DOMPU",
+    "counter": 21
+  },
+  {
+    "province": "Nusa Tenggara Barat",
+    "regency": "LOMBOK TIMUR",
+    "counter": 3
+  },
+  {
+    "province": "Nusa Tenggara Barat",
+    "regency": "LOMBOK UTARA",
+    "counter": 4
+  },
+  {
+    "province": "Nusa Tenggara Barat",
+    "regency": "SUMBAWA",
+    "counter": 59
+  },
+  {
+    "province": "Nusa Tenggara Barat",
+    "regency": "SUMBAWA BARAT",
+    "counter": 1
+  },
+  {
+    "province": "Nusa Tenggara Timur",
+    "regency": "ALOR",
+    "counter": 24
+  },
+  {
+    "province": "Nusa Tenggara Timur",
+    "regency": "BELU",
+    "counter": 1
+  },
+  {
+    "province": "Nusa Tenggara Timur",
+    "regency": "ENDE",
+    "counter": 6
+  },
+  {
+    "province": "Nusa Tenggara Timur",
+    "regency": "FLORES TIMUR",
+    "counter": 9
+  },
+  {
+    "province": "Nusa Tenggara Timur",
+    "regency": "KUPANG",
+    "counter": 45
+  },
+  {
+    "province": "Nusa Tenggara Timur",
+    "regency": "LEMBATA",
+    "counter": 49
+  },
+  {
+    "province": "Nusa Tenggara Timur",
+    "regency": "MANGGARAI BARAT",
+    "counter": 5
+  },
+  {
+    "province": "Nusa Tenggara Timur",
+    "regency": "MANGGARAI TIMUR",
+    "counter": 3
+  },
+  {
+    "province": "Nusa Tenggara Timur",
+    "regency": "NAGEKEO",
+    "counter": 2
+  },
+  {
+    "province": "Nusa Tenggara Timur",
+    "regency": "NGADA",
+    "counter": 4
+  },
+  {
+    "province": "Nusa Tenggara Timur",
+    "regency": "ROTE NDAO",
+    "counter": 5
+  },
+  {
+    "province": "Nusa Tenggara Timur",
+    "regency": "SIKKA",
+    "counter": 5
+  },
+  {
+    "province": "Nusa Tenggara Timur",
+    "regency": "SUMBA BARAT",
+    "counter": 1
+  },
+  {
+    "province": "Nusa Tenggara Timur",
+    "regency": "SUMBA BARAT DAYA",
+    "counter": 7
+  },
+  {
+    "province": "Nusa Tenggara Timur",
+    "regency": "SUMBA TENGAH",
+    "counter": 13
+  },
+  {
+    "province": "Nusa Tenggara Timur",
+    "regency": "SUMBA TIMUR",
+    "counter": 61
+  },
+  {
+    "province": "Nusa Tenggara Timur",
+    "regency": "TIMOR TENGAH SELATAN",
+    "counter": 13
+  },
+  {
+    "province": "Nusa Tenggara Timur",
+    "regency": "TIMOR TENGAH UTARA",
+    "counter": 7
+  },
+  {
+    "province": "Papua",
+    "regency": "BIAK NUMFOR",
+    "counter": 1
+  },
+  {
+    "province": "Papua",
+    "regency": "KEEROM",
+    "counter": 1
+  },
+  {
+    "province": "Papua",
+    "regency": "KOTA JAYAPURA",
+    "counter": 3
+  },
+  {
+    "province": "Papua Barat",
+    "regency": "FAK FAK",
+    "counter": 59
+  },
+  {
+    "province": "Papua Barat",
+    "regency": "KAIMANA",
+    "counter": 22
+  },
+  {
+    "province": "Papua Barat",
+    "regency": "MANOKWARI SELATAN",
+    "counter": 9
+  },
+  {
+    "province": "Papua Barat",
+    "regency": "PEGUNUNGAN ARFAK",
+    "counter": 15
+  },
+  {
+    "province": "Papua Barat",
+    "regency": "TELUK BINTUNI",
+    "counter": 11
+  },
+  {
+    "province": "Papua Barat",
+    "regency": "TELUK WONDAMA",
+    "counter": 3
+  },
+  {
+    "province": "Papua Barat Daya",
+    "regency": "MAYBRAT",
+    "counter": 1
+  },
+  {
+    "province": "Papua Barat Daya",
+    "regency": "RAJA AMPAT",
+    "counter": 9
+  },
+  {
+    "province": "Papua Barat Daya",
+    "regency": "SORONG SELATAN",
+    "counter": 3
+  },
+  {
+    "province": "Papua Barat Daya",
+    "regency": "TAMBRAUW",
+    "counter": 9
+  },
+  {
+    "province": "Papua Pegunungan",
+    "regency": "JAYAWIJAYA",
+    "counter": 59
+  },
+  {
+    "province": "Papua Pegunungan",
+    "regency": "LANNY JAYA",
+    "counter": 14
+  },
+  {
+    "province": "Papua Pegunungan",
+    "regency": "MAMBERAMO TENGAH",
+    "counter": 1
+  },
+  {
+    "province": "Papua Pegunungan",
+    "regency": "NDUGA",
+    "counter": 25
+  },
+  {
+    "province": "Papua Pegunungan",
+    "regency": "PEGUNUNGAN BINTANG",
+    "counter": 3
+  },
+  {
+    "province": "Papua Pegunungan",
+    "regency": "TOLIKARA",
+    "counter": 3
+  },
+  {
+    "province": "Papua Pegunungan",
+    "regency": "YAHUKIMO",
+    "counter": 41
+  },
+  {
+    "province": "Papua Selatan",
+    "regency": "ASMAT",
+    "counter": 24
+  },
+  {
+    "province": "Papua Selatan",
+    "regency": "BOVEN DIGOEL",
+    "counter": 29
+  },
+  {
+    "province": "Papua Selatan",
+    "regency": "MAPPI",
+    "counter": 160
+  },
+  {
+    "province": "Papua Selatan",
+    "regency": "MERAUKE",
+    "counter": 846
+  },
+  {
+    "province": "Papua Tengah",
+    "regency": "DEIYAI",
+    "counter": 1
+  },
+  {
+    "province": "Papua Tengah",
+    "regency": "DOGIYAI",
+    "counter": 21
+  },
+  {
+    "province": "Papua Tengah",
+    "regency": "INTAN JAYA",
+    "counter": 6
+  },
+  {
+    "province": "Papua Tengah",
+    "regency": "NABIRE",
+    "counter": 22
+  },
+  {
+    "province": "Papua Tengah",
+    "regency": "PANIAI",
+    "counter": 18
+  },
+  {
+    "province": "Papua Tengah",
+    "regency": "PUNCAK",
+    "counter": 62
+  },
+  {
+    "province": "Riau",
+    "regency": "BENGKALIS",
+    "counter": 2
+  },
+  {
+    "province": "Riau",
+    "regency": "INDRAGIRI HILIR",
+    "counter": 14
+  },
+  {
+    "province": "Riau",
+    "regency": "INDRAGIRI HULU",
+    "counter": 33
+  },
+  {
+    "province": "Riau",
+    "regency": "KAMPAR",
+    "counter": 2
+  },
+  {
+    "province": "Riau",
+    "regency": "KOTA DUMAI",
+    "counter": 2
+  },
+  {
+    "province": "Riau",
+    "regency": "KUANTAN SINGINGI",
+    "counter": 1
+  },
+  {
+    "province": "Riau",
+    "regency": "PELALAWAN",
+    "counter": 13
+  },
+  {
+    "province": "Riau",
+    "regency": "ROKAN HILIR",
+    "counter": 5
+  },
+  {
+    "province": "Riau",
+    "regency": "SIAK",
+    "counter": 3
+  },
+  {
+    "province": "Sulawesi Barat",
+    "regency": "MAJENE",
+    "counter": 2
+  },
+  {
+    "province": "Sulawesi Barat",
+    "regency": "MAMASA",
+    "counter": 3
+  },
+  {
+    "province": "Sulawesi Barat",
+    "regency": "MAMUJU",
+    "counter": 15
+  },
+  {
+    "province": "Sulawesi Barat",
+    "regency": "MAMUJU TENGAH",
+    "counter": 2
+  },
+  {
+    "province": "Sulawesi Barat",
+    "regency": "POLEWALI MANDAR",
+    "counter": 3
+  },
+  {
+    "province": "Sulawesi Selatan",
+    "regency": "BARRU",
+    "counter": 2
+  },
+  {
+    "province": "Sulawesi Selatan",
+    "regency": "BONE",
+    "counter": 2
+  },
+  {
+    "province": "Sulawesi Selatan",
+    "regency": "ENREKANG",
+    "counter": 5
+  },
+  {
+    "province": "Sulawesi Selatan",
+    "regency": "GOWA",
+    "counter": 5
+  },
+  {
+    "province": "Sulawesi Selatan",
+    "regency": "JENEPONTO",
+    "counter": 1
+  },
+  {
+    "province": "Sulawesi Selatan",
+    "regency": "LUWU TIMUR",
+    "counter": 77
+  },
+  {
+    "province": "Sulawesi Selatan",
+    "regency": "LUWU UTARA",
+    "counter": 6
+  },
+  {
+    "province": "Sulawesi Selatan",
+    "regency": "MAROS",
+    "counter": 3
+  },
+  {
+    "province": "Sulawesi Selatan",
+    "regency": "PANGKAJENE KEPULAUAN",
+    "counter": 1
+  },
+  {
+    "province": "Sulawesi Selatan",
+    "regency": "PINRANG",
+    "counter": 21
+  },
+  {
+    "province": "Sulawesi Selatan",
+    "regency": "SIDENRENG RAPPANG",
+    "counter": 14
+  },
+  {
+    "province": "Sulawesi Selatan",
+    "regency": "TAKALAR",
+    "counter": 5
+  },
+  {
+    "province": "Sulawesi Selatan",
+    "regency": "TANA TORAJA",
+    "counter": 3
+  },
+  {
+    "province": "Sulawesi Selatan",
+    "regency": "WAJO",
+    "counter": 3
+  },
+  {
+    "province": "Sulawesi Tengah",
+    "regency": "BANGGAI",
+    "counter": 16
+  },
+  {
+    "province": "Sulawesi Tengah",
+    "regency": "BANGGAI KEPULAUAN",
+    "counter": 3
+  },
+  {
+    "province": "Sulawesi Tengah",
+    "regency": "BANGGAI LAUT",
+    "counter": 2
+  },
+  {
+    "province": "Sulawesi Tengah",
+    "regency": "BUOL",
+    "counter": 18
+  },
+  {
+    "province": "Sulawesi Tengah",
+    "regency": "DONGGALA",
+    "counter": 3
+  },
+  {
+    "province": "Sulawesi Tengah",
+    "regency": "MOROWALI",
+    "counter": 3
+  },
+  {
+    "province": "Sulawesi Tengah",
+    "regency": "MOROWALI UTARA",
+    "counter": 39
+  },
+  {
+    "province": "Sulawesi Tengah",
+    "regency": "PARIGI MOUTONG",
+    "counter": 1
+  },
+  {
+    "province": "Sulawesi Tengah",
+    "regency": "POSO",
+    "counter": 27
+  },
+  {
+    "province": "Sulawesi Tengah",
+    "regency": "SIGI",
+    "counter": 6
+  },
+  {
+    "province": "Sulawesi Tengah",
+    "regency": "TOJO UNA UNA",
+    "counter": 37
+  },
+  {
+    "province": "Sulawesi Tengah",
+    "regency": "TOLI TOLI",
+    "counter": 2
+  },
+  {
+    "province": "Sulawesi Tenggara",
+    "regency": "BOMBANA",
+    "counter": 25
+  },
+  {
+    "province": "Sulawesi Tenggara",
+    "regency": "BUTON",
+    "counter": 8
+  },
+  {
+    "province": "Sulawesi Tenggara",
+    "regency": "BUTON SELATAN",
+    "counter": 3
+  },
+  {
+    "province": "Sulawesi Tenggara",
+    "regency": "BUTON TENGAH",
+    "counter": 2
+  },
+  {
+    "province": "Sulawesi Tenggara",
+    "regency": "BUTON UTARA",
+    "counter": 11
+  },
+  {
+    "province": "Sulawesi Tenggara",
+    "regency": "KOLAKA",
+    "counter": 12
+  },
+  {
+    "province": "Sulawesi Tenggara",
+    "regency": "KOLAKA TIMUR",
+    "counter": 1
+  },
+  {
+    "province": "Sulawesi Tenggara",
+    "regency": "KOLAKA UTARA",
+    "counter": 3
+  },
+  {
+    "province": "Sulawesi Tenggara",
+    "regency": "KONAWE",
+    "counter": 9
+  },
+  {
+    "province": "Sulawesi Tenggara",
+    "regency": "KONAWE SELATAN",
+    "counter": 18
+  },
+  {
+    "province": "Sulawesi Tenggara",
+    "regency": "KONAWE UTARA",
+    "counter": 11
+  },
+  {
+    "province": "Sulawesi Tenggara",
+    "regency": "MUNA",
+    "counter": 12
+  },
+  {
+    "province": "Sulawesi Tenggara",
+    "regency": "MUNA BARAT",
+    "counter": 6
+  },
+  {
+    "province": "Sulawesi Utara",
+    "regency": "BOLAANG MONGONDOW",
+    "counter": 3
+  },
+  {
+    "province": "Sulawesi Utara",
+    "regency": "BOLAANG MONGONDOW UTARA",
+    "counter": 9
+  },
+  {
+    "province": "Sulawesi Utara",
+    "regency": "KEPULAUAN SANGIHE",
+    "counter": 3
+  },
+  {
+    "province": "Sulawesi Utara",
+    "regency": "KEPULAUAN SIAU TAGULANDANG BIARO",
+    "counter": 2
+  },
+  {
+    "province": "Sulawesi Utara",
+    "regency": "KEPULAUAN TALAUD",
+    "counter": 2
+  },
+  {
+    "province": "Sulawesi Utara",
+    "regency": "KOTA BITUNG",
+    "counter": 6
+  },
+  {
+    "province": "Sulawesi Utara",
+    "regency": "MINAHASA",
+    "counter": 2
+  },
+  {
+    "province": "Sulawesi Utara",
+    "regency": "MINAHASA SELATAN",
+    "counter": 3
+  },
+  {
+    "province": "Sulawesi Utara",
+    "regency": "MINAHASA TENGGARA",
+    "counter": 1
+  },
+  {
+    "province": "Sulawesi Utara",
+    "regency": "MINAHASA UTARA",
+    "counter": 4
+  },
+  {
+    "province": "Sumatera Barat",
+    "regency": "DHARMASRAYA",
+    "counter": 3
+  },
+  {
+    "province": "Sumatera Barat",
+    "regency": "LIMA PULUH KOTA",
+    "counter": 2
+  },
+  {
+    "province": "Sumatera Barat",
+    "regency": "PESISIR SELATAN",
+    "counter": 2
+  },
+  {
+    "province": "Sumatera Barat",
+    "regency": "SIJUNJUNG",
+    "counter": 1
+  },
+  {
+    "province": "Sumatera Barat",
+    "regency": "SOLOK",
+    "counter": 1
+  },
+  {
+    "province": "Sumatera Selatan",
+    "regency": "BANYUASIN",
+    "counter": 179
+  },
+  {
+    "province": "Sumatera Selatan",
+    "regency": "EMPAT LAWANG",
+    "counter": 7
+  },
+  {
+    "province": "Sumatera Selatan",
+    "regency": "KOTA PAGAR ALAM",
+    "counter": 2
+  },
+  {
+    "province": "Sumatera Selatan",
+    "regency": "KOTA PALEMBANG",
+    "counter": 1
+  },
+  {
+    "province": "Sumatera Selatan",
+    "regency": "LAHAT",
+    "counter": 4
+  },
+  {
+    "province": "Sumatera Selatan",
+    "regency": "MUARA ENIM",
+    "counter": 64
+  },
+  {
+    "province": "Sumatera Selatan",
+    "regency": "MUSI BANYUASIN",
+    "counter": 176
+  },
+  {
+    "province": "Sumatera Selatan",
+    "regency": "MUSI RAWAS",
+    "counter": 23
+  },
+  {
+    "province": "Sumatera Selatan",
+    "regency": "MUSI RAWAS UTARA",
+    "counter": 33
+  },
+  {
+    "province": "Sumatera Selatan",
+    "regency": "OGAN ILIR",
+    "counter": 34
+  },
+  {
+    "province": "Sumatera Selatan",
+    "regency": "OGAN KOMERING ILIR",
+    "counter": 382
+  },
+  {
+    "province": "Sumatera Selatan",
+    "regency": "OGAN KOMERING ULU",
+    "counter": 14
+  },
+  {
+    "province": "Sumatera Selatan",
+    "regency": "OGAN KOMERING ULU SELATAN",
+    "counter": 4
+  },
+  {
+    "province": "Sumatera Selatan",
+    "regency": "OGAN KOMERING ULU TIMUR",
+    "counter": 24
+  },
+  {
+    "province": "Sumatera Selatan",
+    "regency": "PENUKAL ABAB LEMATANG ILIR",
+    "counter": 15
+  },
+  {
+    "province": "Sumatera Utara",
+    "regency": "DAIRI",
+    "counter": 1
+  },
+  {
+    "province": "Sumatera Utara",
+    "regency": "DELI SERDANG",
+    "counter": 1
+  },
+  {
+    "province": "Sumatera Utara",
+    "regency": "KARO",
+    "counter": 1
+  },
+  {
+    "province": "Sumatera Utara",
+    "regency": "PADANG LAWAS UTARA",
+    "counter": 2
+  }
+]

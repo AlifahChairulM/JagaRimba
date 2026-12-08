@@ -1,0 +1,419 @@
+:root {
+  --color-army-600: #556b2f;
+  --color-army-700: #4b5320;
+  --color-army-800: #3a4219;
+  --color-army-900: #282e11;
+
+  --bg-page: #f5f7f2;
+  --surface: #ffffff;
+  --primary: var(--color-army-700);
+  --primary-dark: var(--color-army-900);
+  --primary-soft: #eef2e6;
+  --chip-bg: #f8faf5;
+  --border: #d5dec8;
+  --text-main: #1e293b;
+  --text-muted: #475569;
+}
+
+.accordion-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.accordion-header {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--primary-dark);
+  transition: background-color 0.15s ease;
+}
+
+.accordion-header:hover {
+  background-color: var(--chip-bg);
+}
+
+.accordion-header h2 {
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-size: 1.02rem;
+}
+
+.accordion-chevron {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--primary);
+  transition: transform 0.22s ease;
+}
+
+.accordion-header[aria-expanded="true"] .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.accordion-body {
+  padding: 4px 20px 20px;
+  border-top: 1px solid var(--border);
+}
+
+.accordion-body.hidden {
+  display: none;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.app-header {
+  background: linear-gradient(135deg, var(--color-army-900) 0%, var(--color-army-700) 100%);
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.role-pill {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 9px;
+  margin-left: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  vertical-align: middle;
+}
+
+.btn-portal-link {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 8px 15px;
+}
+
+.btn-portal-link:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* Grid Kartu Statistik Cepat */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 2px 6px rgba(40, 46, 17, 0.04);
+}
+
+.stat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-icon-fire {
+  background: #fff7ed;
+  color: #ea580c;
+  border: 1px solid #fed7aa;
+}
+
+.stat-icon-water {
+  background: #f0f9ff;
+  color: #0284c7;
+  border: 1px solid #bae6fd;
+}
+
+.stat-icon-zone {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--border);
+}
+
+.stat-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-top: 1px;
+}
+
+/* Bilah GPS & Titik Aktif */
+.gps-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+}
+
+.gps-coords {
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 0.96rem;
+  margin: 2px 0;
+}
+
+.gps-subtext {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.gps-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Indikator Warna Layer Chip & Efek Fokus Input */
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.toggle-chip:hover {
+  border-color: var(--color-army-600);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-army-600);
+  box-shadow: 0 0 0 3px rgba(85, 107, 47, 0.15);
+}
+
+.card,
+.control-panel,
+.gps-bar {
+  box-shadow: 0 2px 8px rgba(40, 46, 17, 0.04);
+}
+
+.map-emoji-pin {
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* Tampilan Kotak-Kotak Koordinat GPS Real-Time */
+.gps-bar {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.gps-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.gps-boxes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 768px) {
+  .gps-boxes {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gps-box {
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gps-box-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--text-muted);
+}
+
+.gps-box-value {
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+/* Banner & Tombol Simulasi Peta */
+.btn-sim-active {
+  background: #d97706 !important;
+  border-color: #b45309 !important;
+  color: #ffffff !important;
+}
+
+.sim-banner {
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  color: #92400e;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sim-banner.hidden {
+  display: none;
+}
+
+/* Penyempurnaan Accordion agar Tidak Mulur saat Ditutup */
+.grid-two {
+  align-items: start;
+}
+
+.accordion-header {
+  background: linear-gradient(180deg, #ffffff 0%, var(--chip-bg) 100%);
+  padding: 15px 18px;
+}
+
+.accordion-header[aria-expanded="true"] {
+  background: var(--primary-soft);
+}
+
+.accordion-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.accordion-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.accordion-subtitle {
+  display: block;
+  font-size: 0.77rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.accordion-chevron-wrap {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.accordion-body {
+  padding: 14px 20px 20px;
+}
+
+/* Tombol Hapus Koordinat & Error Handling Form */
+.btn-link-danger {
+  background: none;
+  border: none;
+  color: #dc2626;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.btn-link-danger:hover {
+  text-decoration: underline;
+}
+
+.field-error {
+  display: block;
+  color: #dc2626;
+  font-size: 0.77rem;
+  font-weight: 500;
+  margin-top: 4px;
+  min-height: 0;
+}
+
+.form-control.input-error {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
